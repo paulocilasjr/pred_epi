@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "method_id": "epidope",
+  "checked_date": "2026-12-07",
+  "source_revision": "820e4bc90e533d6ab656f33375aa34eb81ccca8b",
+  "readiness": "blocked",
+  "inference_verified": false,
+  "native_output": {
+    "path": "predicted_epitopes.csv",
+    "format": "tab-separated, despite csv extension",
+    "header": ["#Gene_ID", "start", "end", "sequence", "score"],
+    "coordinates": "one-based inclusive",
+    "threshold": 0.818,
+    "operator": ">=",
+    "minimum_length": 9,
+    "source_reference": "epidope/epidope2.py:338-404"
+  },
+  "residue_output": {
+    "path": "epidope/target_N.csv",
+    "format": "tab-separated",
+    "header": ["position", "aminoacid", "score"],
+    "threshold": 0.818,
+    "operator": ">",
+    "source_reference": "epidope/epidope2.py:307,367-374"
+  },
+  "official_image": {
+    "reference": "flomock/epidope:v0.3",
+    "source_reference": "pinned README.md:56-82",
+    "manifest_digest": "sha256:e16bf5aa36c69387e7f7718166852952508eea02f4461674e52666fe71457fb8",
+    "config_digest": "sha256:586ce8269e676bb3a1fe8fbf99857ead85c2b18e85076f1b19c33a67575c2271",
+    "platform": "linux/amd64",
+    "created": "2021-07-20T20:13:59.7026668Z",
+    "entrypoint": ["epidope"],
+    "observed_build_command": "mamba install -y python=3.6 $TOOL=$VERSION",
+    "observed_environment": {"TOOL": "epidope", "VERSION": "0.3"},
+    "largest_compressed_layer_bytes": 3788191754,
+    "manifest_and_config_fetched": true,
+    "layers_pulled": false,
+    "source_parity_verified": false,
+    "dependency_versions_verified": false,
+    "runtime_executed": false,
+    "note": "Official README provenance is verified; image has no inspected source-revision attestation. Manifest/config are metadata, not a verified runtime."
+  },
+  "license_review": {
+    "code": "MIT, copyright 2019 Florian Mock; pinned LICENSE and conda recipe inspected",
+    "epidope_fold_weights": "Repository contains LFS pointers under MIT root license; no separate model license file found in pinned Git tree",
+    "elmo_weights": "Pretrained ELMo source/third-party terms not established by README, LICENSE, embedder or conda recipe; do not infer clearance from code MIT",
+    "inherited_image_dependencies": "Unresolved component inventory and redistribution terms; image not pulled",
+    "model_downloads_performed": 0
+  },
+  "runtime_constraints": {
+    "docker_total_memory_bytes": 8015708160,
+    "docker_cpus": 8,
+    "upstream_memory_recommendation": "8 GB available",
+    "other_predictor_active": true,
+    "concurrent_heavy_run_attempted": false,
+    "build_attempted": false,
+    "reason": "Model/dependency clearance unresolved and another predictor running with 5 GiB limit; no safe serialized runtime window established"
+  },
+  "validation": {
+    "command": "docker run --rm --network none --memory 512m --cpus 1 --entrypoint python --mount type=bind,source=<repo>,target=/repo,readonly --workdir /repo pred-epi-platform-test:latest -m pytest -p no:cacheprovider tests/integration/test_epidope_adapter.py -q",
+    "scope": "Synthetic parser/protocol tests, including execution of hash-checked upstream output_results on synthetic scores; not model inference",
+    "initial_host_attempt": "python -m pytest tests/integration/test_epidope_adapter.py -q: collection failed, ModuleNotFoundError: No module named 'pydantic'",
+    "container_result": "37 passed in 13.55s",
+    "real_inference_runs": 0
+  },
+  "integration_blocker": "backend/app/schemas.py:273-276 currently rejects native candidates containing a False residue call. Exact 0.818 is legitimately included in EpiDope native >= regions but False in its strict > residue mask. Do not wire the adapter into dispatch until native evidence validation supports this documented distinction without weakening derived-positive-run checks.",
+  "remediation": [
+    "Obtain authoritative pretrained ELMo asset provenance and usage/redistribution terms; inventory official image dependencies before downloading inherited model layers.",
+    "Fetch only official pinned LFS objects once cleared and validate all 11 expected SHA-256 values in invoke.py; existing vendor assets remain pointers.",
+    "Acquire the digest-pinned official image in an approved serialized resource window, inspect installed source/model hashes and exact dependency versions; do not assume the 2021 image matches the newer pinned source.",
+    "Use a dedicated Python 3.6 environment, never the modern backend. Dockerfile verification deliberately refuses any source/model/version drift rather than substituting dependencies.",
+    "Resolve native-versus-residue shared validation semantics before dispatch integration; source-native regions must not be rebuilt from the strict mask or split into FAA slices.",
+    "After gates pass, execute actual public fixture inference with network none, read-only root, non-root identity, bounded CPU/memory and only attempt-scoped writable storage. Hash raw outputs, record time/memory and repeat before considering readiness."
+  ]
+}

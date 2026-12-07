@@ -1,0 +1,499 @@
+{
+  "schema_version": 1,
+  "purpose": "Historical optional-method acquisition metadata only; not a runtime/model lock or readiness assertion.",
+  "checked_at": "2026-12-07T15:09:50.381522+00:00",
+  "base_audit": "locks/upstream-audit.json",
+  "scope": [
+    "abcpred",
+    "bcepred",
+    "ibce_el",
+    "discotope2",
+    "seppa3",
+    "jameson_wolf"
+  ],
+  "policy": {
+    "prediction_submissions": 0,
+    "packages_downloaded": 0,
+    "inference_runs": 0,
+    "registry_modified": false,
+    "license_gates_accepted": false,
+    "emails_sent": 0,
+    "tls_verification_disabled": false
+  },
+  "collection": {
+    "http_method": "GET for public documentation; HEAD only for candidate package URLs",
+    "timeout_seconds": {
+      "connect": 10,
+      "read": 25
+    },
+    "body_limit_bytes": 8388608,
+    "hash_definition": "SHA-256 of complete response body bytes after HTTP content decoding, before text decoding; metadata page fingerprints are not model/package hashes.",
+    "storage": "Public metadata and selected text facts only. Page bodies inspected in memory, not redistributed.",
+    "tls_note": "Initial Python certifi trust failures were retried with ssl.create_default_context() using Windows system trust, retaining certificate verification.",
+    "http_warning": "HTTP source links provide no authenticated transport; require author-confirmed checksums before trusting executable artifacts.",
+    "artifact_size_note": "HEAD Content-Length is server-declared, not measured downloaded size. No artifact SHA-256 claimed."
+  },
+  "initial_tls_failures": [
+    {
+      "requested_url": "https://webs.iiitd.edu.in/raghava/gpsr/Standalone_softwares.htm",
+      "checked_at": "2026-12-07T15:07:35.539165+00:00",
+      "error": "HTTPSConnectionPool(host='webs.iiitd.edu.in', port=443): Max retries exceeded with url: /raghava/gpsr/Standalone_softwares.htm (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self signed certificate in certificate chain (_ssl.c:992)')))",
+      "status": null,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "requested_url": "https://webs.iiitd.edu.in/raghava/bcepred/",
+      "checked_at": "2026-12-07T15:07:35.541174+00:00",
+      "error": "HTTPSConnectionPool(host='webs.iiitd.edu.in', port=443): Max retries exceeded with url: /raghava/bcepred/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self signed certificate in certificate chain (_ssl.c:992)')))",
+      "status": null,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "requested_url": "https://services.healthtech.dtu.dk/software.php",
+      "checked_at": "2026-12-07T15:07:35.543688+00:00",
+      "error": "HTTPSConnectionPool(host='services.healthtech.dtu.dk', port=443): Max retries exceeded with url: /software.php (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self signed certificate in certificate chain (_ssl.c:992)')))",
+      "status": null,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "requested_url": "https://www.dnastar.com/software/lasergene/protean-3d/",
+      "checked_at": "2026-12-07T15:07:35.547725+00:00",
+      "error": "HTTPSConnectionPool(host='www.dnastar.com', port=443): Max retries exceeded with url: /software/lasergene/protean-3d/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self signed certificate in certificate chain (_ssl.c:992)')))",
+      "status": null,
+      "bytes": null,
+      "sha256": null
+    }
+  ],
+  "responses": [
+    {
+      "requested_url": "https://webs.iiitd.edu.in/raghava/gpsr/Standalone_softwares.htm",
+      "resolved_url": "https://webs.iiitd.edu.in/raghava/gpsr/Standalone_softwares.htm",
+      "checked_at": "2026-12-07T15:07:50.287864+00:00",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 238259,
+      "sha256": "d3e8f22c0911369c4de6e7b565f42c8702ebfe8c165b0dcce01c04206f6976e0",
+      "redirects": []
+    },
+    {
+      "requested_url": "https://webs.iiitd.edu.in/raghava/bcepred/",
+      "resolved_url": "https://webs.iiitd.edu.in/raghava/bcepred/",
+      "checked_at": "2026-12-07T15:07:50.289603+00:00",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 5908,
+      "sha256": "c2e4cb14595212fe9c9c6a911268581263c1399bdb6e5e7b69fe793f2cca57b4",
+      "redirects": []
+    },
+    {
+      "requested_url": "http://thegleelab.org/iBCE-EL/",
+      "resolved_url": "http://thegleelab.org/iBCE-EL/",
+      "checked_at": "2026-12-07T15:07:35.543181+00:00",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 3809,
+      "sha256": "a05a277dcf19cad890684bee235885ea1296e105f7328ee5f7f8e37ed4cbfd57",
+      "redirects": []
+    },
+    {
+      "requested_url": "https://services.healthtech.dtu.dk/software.php",
+      "resolved_url": "https://services.healthtech.dtu.dk/software.php",
+      "checked_at": "2026-12-07T15:07:50.290763+00:00",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 81890,
+      "sha256": "cf970389bb1f0f5e2bd43aa7e34902b38beb53861d674ff8c81d54107dd96e91",
+      "redirects": []
+    },
+    {
+      "requested_url": "https://doi.org/10.1093/nar/gkz413",
+      "resolved_url": "https://academic.oup.com/nar/article/47/W1/W388/5494762",
+      "checked_at": "2026-12-07T15:07:35.545714+00:00",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 328435,
+      "sha256": "eac22c0ca172a5fc46a00acc82a8ba37503bfafc6583b5b1ca5664b02a650ea6",
+      "redirects": [
+        {
+          "status": 302,
+          "url": "https://doi.org/10.1093/nar/gkz413",
+          "location": "https://academic.oup.com/nar/article/47/W1/W388/5494762"
+        }
+      ]
+    },
+    {
+      "requested_url": "https://www.dnastar.com/software/lasergene/protean-3d/",
+      "resolved_url": "https://www.dnastar.com/software/lasergene/protean-3d/",
+      "checked_at": "2026-12-07T15:07:50.293562+00:00",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 363837,
+      "sha256": "b6bcbbcd823dc80424720200c4ab26b5312d910628e2eb5634e95f5b80e1ffc0",
+      "redirects": []
+    },
+    {
+      "requested_url": "https://webs.iiitd.edu.in/raghava/abcpred/",
+      "resolved_url": "https://webs.iiitd.edu.in/raghava/abcpred/",
+      "checked_at": "2026-12-07T15:08:08.596005+00:00",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 8683,
+      "sha256": "6d14b6fa0b9b27593ba5d4fbe29d7b589c4ea696e770311ba3c5b00b2244192d",
+      "redirects": []
+    },
+    {
+      "requested_url": "https://webs.iiitd.edu.in/raghava/bcepred/bcepred_team.html",
+      "resolved_url": "https://webs.iiitd.edu.in/raghava/bcepred/bcepred_team.html",
+      "checked_at": "2026-12-07T15:08:08.636930+00:00",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 4532,
+      "sha256": "12187a48425b9a9122120409b5f1adc9575f12939bc0282235682eb4cc930058",
+      "redirects": []
+    },
+    {
+      "requested_url": "http://thegleelab.org/iBCE-EL/iBCEData.html",
+      "resolved_url": "http://thegleelab.org/iBCE-EL/iBCEData.html",
+      "checked_at": "2026-12-07T15:08:08.645224+00:00",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 2474,
+      "sha256": "700316a02bfae7106a7c434a6d4e2bbae7a3ee2d7a18b7fa61231b699691fad2",
+      "redirects": []
+    },
+    {
+      "requested_url": "http://thegleelab.org/iBCE-EL/iBCEcontact.html",
+      "resolved_url": "http://thegleelab.org/iBCE-EL/iBCEcontact.html",
+      "checked_at": "2026-12-07T15:08:08.656994+00:00",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 2702,
+      "sha256": "f63da0d336c2e26f21f2c38c24bbbafaced887444a792a2de48bf874d92f3149",
+      "redirects": []
+    },
+    {
+      "requested_url": "http://bidd2.nus.edu.sg/SEPPA3/",
+      "checked_at": "2026-12-07T15:08:08.718303+00:00",
+      "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+      "status": null,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "requested_url": "http://www.badd-cao.net/seppa3/index.html",
+      "checked_at": "2026-12-07T15:08:08.753160+00:00",
+      "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+      "status": null,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "requested_url": "https://services.healthtech.dtu.dk/services/DiscoTope-2.0/",
+      "resolved_url": "https://services.healthtech.dtu.dk/services/DiscoTope-2.0/",
+      "checked_at": "2026-12-07T15:08:08.766096+00:00",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 25464,
+      "sha256": "682943196465fa5733a89212647f6f8eca4e81d77e819c1d6939c5e2ea6866e6",
+      "redirects": []
+    },
+    {
+      "requested_url": "https://webs.iiitd.edu.in/raghava/gpsr/",
+      "resolved_url": "https://webs.iiitd.edu.in/raghava/gpsr/",
+      "checked_at": "2026-12-07T15:08:16.834146+00:00",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 516,
+      "sha256": "2fccee1c83e4aa3b56e19243e40f46dbc9bbff80a62831f52698366c639187d3",
+      "redirects": []
+    },
+    {
+      "requested_url": "https://webs.iiitd.edu.in/raghava/abcpred/ABC_team.html",
+      "resolved_url": "https://webs.iiitd.edu.in/raghava/abcpred/ABC_team.html",
+      "checked_at": "2026-12-07T15:08:16.851877+00:00",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 5550,
+      "sha256": "9fb61c6e3906e4f50f5fffe33e6f04568bb6cb969521bbfabfd36201025b29ae",
+      "redirects": []
+    },
+    {
+      "requested_url": "http://thegleelab.org/iBCE-EL/iBCEtutorial.html",
+      "resolved_url": "http://thegleelab.org/iBCE-EL/iBCEtutorial.html",
+      "checked_at": "2026-12-07T15:08:16.864305+00:00",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 2884,
+      "sha256": "d30a79061e2ba20c6bb51f4036cdd67a1b3429295038a7d4375c2f3463858e2c",
+      "redirects": []
+    },
+    {
+      "requested_url": "http://osddlinux.osdd.net/",
+      "resolved_url": "http://osddlinux.osdd.net/",
+      "checked_at": "2026-12-07T15:08:23.843687+00:00",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 62347,
+      "sha256": "bc27d30219265b7aea236fa01a2b47fe476dc55bbef263366be8cc77a5d4f54e",
+      "redirects": []
+    },
+    {
+      "requested_url": "https://webs.iiitd.edu.in/raghava/gpsr/menu.html",
+      "resolved_url": "https://webs.iiitd.edu.in/raghava/gpsr/menu.html",
+      "checked_at": "2026-12-07T15:08:23.863379+00:00",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 551,
+      "sha256": "a883ef349cfb7ac216d83dcc583eecbd0d6e9ecb1ddef3a30154f5dc4e24d8f3",
+      "redirects": []
+    },
+    {
+      "requested_url": "http://webs.iiitd.edu.in/raghava/gpsr/licence.html",
+      "resolved_url": "https://webs.iiitd.edu.in/raghava/gpsr/licence.html",
+      "checked_at": "2026-12-07T15:08:32.554302+00:00",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 1033,
+      "sha256": "7e3e5369f24d749e5adb2f57fc8c13ea69179c7e0d0f709c4d483cd99536d4a2",
+      "redirects": [
+        {
+          "status": 301,
+          "url": "http://webs.iiitd.edu.in/raghava/gpsr/licence.html",
+          "location": "https://webs.iiitd.edu.in/raghava/gpsr/licence.html"
+        }
+      ]
+    },
+    {
+      "requested_url": "http://webs.iiitd.edu.in/raghava/gpsr/download.html",
+      "resolved_url": "https://webs.iiitd.edu.in/raghava/gpsr/download.html",
+      "checked_at": "2026-12-07T15:08:32.569429+00:00",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 3227,
+      "sha256": "c0127536388c28944ea7597ce4689912448a0703f6ed3b75c1aad79bcf2911b1",
+      "redirects": [
+        {
+          "status": 301,
+          "url": "http://webs.iiitd.edu.in/raghava/gpsr/download.html",
+          "location": "https://webs.iiitd.edu.in/raghava/gpsr/download.html"
+        }
+      ]
+    },
+    {
+      "requested_url": "http://osddlinux.osdd.net/stand.php",
+      "resolved_url": "http://osddlinux.osdd.net/stand.php",
+      "checked_at": "2026-12-07T15:08:32.586756+00:00",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 16641,
+      "sha256": "2e9912db3a313ba682d735feb6165dd7babba101b36964f212edc280e926f9da",
+      "redirects": []
+    },
+    {
+      "requested_url": "http://osddlinux.osdd.net/license.php",
+      "resolved_url": "http://osddlinux.osdd.net/license.php",
+      "checked_at": "2026-12-07T15:08:32.605003+00:00",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 9426,
+      "sha256": "e177c04ba4c000191ee4ee7c93c69db3bb512c2d8c8098e620d76ae595dd397f",
+      "redirects": []
+    },
+    {
+      "requested_url": "http://osddlinux.osdd.net/down.php",
+      "resolved_url": "http://osddlinux.osdd.net/down.php",
+      "checked_at": "2026-12-07T15:08:32.623410+00:00",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 8860,
+      "sha256": "0a11dcdbfabf42054a059224a844aaa7a5f3937bcdf3b056f1986d6a23d82539",
+      "redirects": []
+    },
+    {
+      "requested_url": "http://osddlinux.osdd.net/prepo.php",
+      "resolved_url": "http://osddlinux.osdd.net/prepo.php",
+      "checked_at": "2026-12-07T15:08:32.636232+00:00",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 17853,
+      "sha256": "11b03354c362f2c7e6f293acae4596b823457e203b7d419173906253b1e402e4",
+      "redirects": []
+    },
+    {
+      "requested_url": "https://bidd2.nus.edu.sg/SEPPA3/",
+      "checked_at": "2026-12-07T15:09:03.638246+00:00",
+      "error": "HTTPSConnectionPool(host='bidd2.nus.edu.sg', port=443): Read timed out. (read timeout=25)",
+      "status": null,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "requested_url": "https://www.badd-cao.net/seppa3/index.html",
+      "resolved_url": "https://www.badd-cao.net/seppa3/index.html",
+      "checked_at": "2026-12-07T15:09:03.720911+00:00",
+      "status": 502,
+      "content_type": null,
+      "bytes": 857,
+      "sha256": "fa1ce9b7afc30f6d8e0c6b0795417655f562c78f1e1f63141adc33ba4c4c3570",
+      "redirects": []
+    }
+  ],
+  "methods": {
+    "abcpred": {
+      "display_name": "ABCpred",
+      "status": "acquisition_requires_review",
+      "sources": [
+        "https://webs.iiitd.edu.in/raghava/gpsr/Standalone_softwares.htm",
+        "https://webs.iiitd.edu.in/raghava/abcpred/",
+        "https://webs.iiitd.edu.in/raghava/abcpred/ABC_team.html",
+        "http://webs.iiitd.edu.in/raghava/gpsr/download.html",
+        "http://webs.iiitd.edu.in/raghava/gpsr/licence.html",
+        "http://osddlinux.osdd.net/stand.php",
+        "http://osddlinux.osdd.net/prepo.php",
+        "http://osddlinux.osdd.net/license.php",
+        "http://osddlinux.osdd.net/down.php"
+      ],
+      "artifact_candidates": [
+        {
+          "requested_url": "http://osddlinux.osdd.net/repo/abcpred.deb",
+          "method": "HEAD",
+          "checked_at": "2026-12-07T15:08:48.942905+00:00",
+          "status": 200,
+          "resolved_url": "http://osddlinux.osdd.net/repo/abcpred.deb",
+          "content_type": "application/x-debian-package",
+          "declared_content_length": "1667060",
+          "last_modified": "Wed, 23 Oct 2013 10:56:51 GMT",
+          "downloaded": false,
+          "sha256": null,
+          "reason_not_downloaded": "Registration requested on distribution download page and package-specific rights unresolved; no gate acceptance or package execution authorized."
+        }
+      ],
+      "findings": [
+        "Official GPSR standalone manual describes ABCpred ANN model assets but its ABCpred command is printed as perl polyapred; this is not a verified entrypoint.",
+        "GPSR download page links base 1.0 plus ESLpred/ESLpred2/HSLpred modules, not an ABCpred archive. Do not guess a gpsr_abcpred filename.",
+        "OSDDlinux linked by the official BcePred site publishes abcpred.deb and documents abcpred.pl as its standalone main program. Package body/version/contents not inspected.",
+        "GPSR licence page states GPL-3.0-or-later for GPSR. This does not resolve the separate OSDD package and model/dependency rights."
+      ],
+      "contact": "raghava@iiitd.ac.in",
+      "remediation": "Ask the documented author to confirm exact ABCpred engine release, model asset bundle and SNNS dependency rights; resolve OSDD requested registration and non-profit/no-third-party-distribution terms before acquisition. Then inspect privately, hash and verify offline."
+    },
+    "bcepred": {
+      "display_name": "BcePred",
+      "status": "acquisition_requires_review",
+      "sources": [
+        "https://webs.iiitd.edu.in/raghava/bcepred/",
+        "https://webs.iiitd.edu.in/raghava/bcepred/bcepred_team.html",
+        "http://osddlinux.osdd.net/stand.php",
+        "http://osddlinux.osdd.net/prepo.php",
+        "http://osddlinux.osdd.net/license.php",
+        "http://osddlinux.osdd.net/down.php"
+      ],
+      "artifact_candidates": [
+        {
+          "requested_url": "http://osddlinux.osdd.net/repo/bcepred.deb",
+          "method": "HEAD",
+          "checked_at": "2026-12-07T15:08:50.394456+00:00",
+          "status": 200,
+          "resolved_url": "http://osddlinux.osdd.net/repo/bcepred.deb",
+          "content_type": "application/x-debian-package",
+          "declared_content_length": "9478",
+          "last_modified": "Wed, 23 Oct 2013 10:56:51 GMT",
+          "downloaded": false,
+          "sha256": null,
+          "reason_not_downloaded": "Registration requested on distribution download page and package-specific rights unresolved; no gate acceptance or package execution authorized."
+        }
+      ],
+      "findings": [
+        "Official BcePred home page explicitly links OSDDlinux for standalone, Galaxy and local versions.",
+        "OSDDlinux package repository publishes bcepred.deb; standalone page names bcepred.pl. Neither package contents nor precise version are verified.",
+        "OSDD licence grants educational/research/non-profit use, copying and modification but prohibits third-party distribution; component copyright still applies."
+      ],
+      "contact": "raghava@iiitd.ac.in",
+      "remediation": "Confirm intended-use eligibility, requested registration and package/component rights with the documented author. Acquire the exact approved package privately, inspect scales/defaults and dependencies, then record hashes and real offline parity evidence."
+    },
+    "ibce_el": {
+      "display_name": "iBCE-EL",
+      "status": "author_inquiry_required",
+      "sources": [
+        "http://thegleelab.org/iBCE-EL/",
+        "http://thegleelab.org/iBCE-EL/iBCEData.html",
+        "http://thegleelab.org/iBCE-EL/iBCEtutorial.html",
+        "http://thegleelab.org/iBCE-EL/iBCEcontact.html"
+      ],
+      "artifact_candidates": [],
+      "findings": [
+        "Inspected Data Sets links provide positive/negative training and independent datasets plus full-length sequences, not an inference engine or serialized trained ensemble.",
+        "ReadMe describes submitting FASTA to a web server. HTML/JavaScript website assets are not proof of local inference.",
+        "Contact page names Balachandran Manavalan and Gwang Lee; no email was sent."
+      ],
+      "contact": [
+        "bala.msuman@gmail.com",
+        "glee@ajou.ac.kr"
+      ],
+      "remediation": "Request the exact published iBCE-EL engine, trained extremely-randomized-tree/gradient-boosting ensemble, feature preprocessing and dependency versions, peptide/full-protein semantics, thresholds, fixtures and explicit code/model rights. Do not retrain on downloadable data as a substitute."
+    },
+    "discotope2": {
+      "display_name": "DiscoTope2",
+      "status": "exact_version_unresolved",
+      "sources": [
+        "https://services.healthtech.dtu.dk/software.php",
+        "https://services.healthtech.dtu.dk/services/DiscoTope-2.0/"
+      ],
+      "artifact_candidates": [],
+      "findings": [
+        "DTU software.php advertises DiscoTope 3.0 and 1.1a, not 2.0.",
+        "Exact-version DiscoTope-2.0 service page remains reachable but is a remote service page, not a verified downloadable offline archive.",
+        "Getting Help names Morten Nielsen for scientific correspondence and Technical Support for software issues."
+      ],
+      "contact_source": "https://services.healthtech.dtu.dk/services/DiscoTope-2.0/",
+      "remediation": "Use Getting Help on the exact-version service page to ask DTU for a lawful DiscoTope 2.0 offline engine/source and redistribution terms, dependency versions, threshold semantics and fixture outputs. Do not substitute 1.1a or 3.0."
+    },
+    "seppa3": {
+      "display_name": "SEPPA3",
+      "status": "author_inquiry_required",
+      "sources": [
+        "https://doi.org/10.1093/nar/gkz413",
+        "http://bidd2.nus.edu.sg/SEPPA3/",
+        "http://www.badd-cao.net/seppa3/index.html",
+        "https://bidd2.nus.edu.sg/SEPPA3/",
+        "https://www.badd-cao.net/seppa3/index.html"
+      ],
+      "artifact_candidates": [],
+      "findings": [
+        "2019 article DOI 10.1093/nar/gkz413 gives two SEPPA3 server URLs; both HTTP requests disconnected in this environment. HTTPS alternatives timed out or returned gateway 502. This does not prove global unavailability.",
+        "Article describes downloadable result PDB files and Jsmol visualization, not an offline predictor distribution. Article CC-BY terms do not establish engine/model rights.",
+        "Article corresponding authors are Zhiwei Cao and Tianyi Qiu; no inquiry was sent."
+      ],
+      "contact_source": "https://doi.org/10.1093/nar/gkz413",
+      "remediation": "Contact the corresponding authors via the article for the exact SEPPA 3.0 source/engine, trained parameters, glycosylation and solvent-accessibility pipeline, third-party requirements, fixture outputs and explicit code/model rights. Retry the publication-listed host from an approved network if needed."
+    },
+    "jameson_wolf": {
+      "display_name": "JamesonWolf",
+      "status": "excluded",
+      "sources": [
+        "https://www.dnastar.com/software/lasergene/protean-3d/"
+      ],
+      "artifact_candidates": [],
+      "findings": [
+        "Inspected DNASTAR Protean 3D product page presents pricing and a free-trial route. A trial is not a verified deployment/integration license.",
+        "No lawful supported headless local integration, exact algorithm implementation or deployment rights verified; no trial or commercial package requested."
+      ],
+      "contact_source": "https://www.dnastar.com/about/contact-us/",
+      "remediation": "Remain excluded. Only reconsider after an authorized user supplies a lawful existing license and vendor-supported local automation/deployment terms; do not purchase or reproduce the commercial implementation."
+    }
+  },
+  "verification": {
+    "live_public_requests_executed": true,
+    "offline_predictor_validation": false,
+    "command": "python scripts/audit_registry_test.py",
+    "result": "passed",
+    "tests_run": 9,
+    "tests_passed": 9,
+    "exit_code": 0,
+    "elapsed_seconds": 0.079,
+    "limitation": "Existing audit tests validate unchanged registry/source evidence, not offline inference or new acquisition metadata; additional in-memory metadata assertions run separately."
+  }
+}

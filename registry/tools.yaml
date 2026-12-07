@@ -1,0 +1,1459 @@
+{
+  "schema_version": 1,
+  "audited_at": "2026-12-07T14:44:52.534327+00:00",
+  "policy": {
+    "readiness_requires": [
+      "license_review",
+      "pinned_artifacts",
+      "threshold_policy",
+      "coordinate_validation",
+      "real_offline_smoke_test"
+    ],
+    "statuses": [
+      "ready",
+      "needs_license",
+      "needs_artifact",
+      "needs_threshold",
+      "build_failed",
+      "test_failed",
+      "unsupported_device",
+      "disabled"
+    ],
+    "runtime_downloads_allowed": false
+  },
+  "tools": [
+    {
+      "id": "bepipred2",
+      "display_name": "BepiPred 2.0c",
+      "family": "bepipred",
+      "algorithm_version": "2.0c",
+      "profile": "core",
+      "category": "predictor",
+      "upstream_url": "https://services.healthtech.dtu.dk/services/BepiPred-2.0/",
+      "revision": null,
+      "image_digest": null,
+      "model_hashes": {},
+      "license_status": "review_required",
+      "license_reference": "https://services.healthtech.dtu.dk/services/BepiPred-2.0/",
+      "license_details": {
+        "code": {
+          "identifier": "unverified",
+          "status": "unverified",
+          "notes": "No verified license authorizes this exact local distribution."
+        },
+        "weights": {
+          "status": "unverified",
+          "notes": "No model bytes acquired or hashed in Phase 0; code license does not establish external model terms."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "notes": "Runtime dependency license and version audit required before deployment."
+        }
+      },
+      "input_types": [
+        "FASTA"
+      ],
+      "output_kind": "residue_scores",
+      "default_parameters": {},
+      "threshold_rule": null,
+      "supported_devices": [],
+      "resource_class": "unverified",
+      "enabled": false,
+      "status": "needs_license",
+      "last_smoke_test": null,
+      "limitations": [
+        "No local inference or offline smoke test has run.",
+        "Supported devices and maximum input length are unverified."
+      ],
+      "blockers": [
+        {
+          "code": "needs_license",
+          "detail": "Official service links an exact 2.0c ALL request form; no authorized archive supplied.",
+          "remediation": "Human: obtain 2.0c through DTU and approve site/deployment terms; supply ignored vendor archive and SHA-256.",
+          "human_action_required": true
+        }
+      ],
+      "entrypoint": {
+        "argv_template": null,
+        "status": "unverified"
+      },
+      "evidence_refs": [
+        "locks/upstream-audit.json#/pages/bepipred2"
+      ],
+      "fixture": {
+        "path": null,
+        "status": "source_tree_only_not_run"
+      },
+      "limits": {
+        "max_residues": null,
+        "max_targets": null
+      }
+    },
+    {
+      "id": "bepipred3",
+      "display_name": "BepiPred 3.0",
+      "family": "bepipred",
+      "algorithm_version": "3.0",
+      "profile": "core",
+      "category": "predictor",
+      "upstream_url": "https://github.com/UberClifford/BepiPred-3.0",
+      "revision": "98bedf2471e04766c981585180c20da7961c6804",
+      "image_digest": null,
+      "model_hashes": {},
+      "license_status": "review_required",
+      "license_reference": "https://github.com/UberClifford/BepiPred-3.0/blob/98bedf2471e04766c981585180c20da7961c6804/README.md",
+      "license_details": {
+        "code": {
+          "identifier": "custom academic noncommercial",
+          "status": "source_notice_reviewed",
+          "notes": "Root README grants noncommercial academic use for code/data; nested pip/Version12_7/BP3/LICENSE is MIT, not assumed to override root scope."
+        },
+        "weights": {
+          "status": "unverified",
+          "notes": "No model bytes acquired or hashed in Phase 0; code license does not establish external model terms."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "notes": "Runtime dependency license and version audit required before deployment."
+        }
+      },
+      "input_types": [
+        "FASTA"
+      ],
+      "output_kind": "residue_scores",
+      "default_parameters": {
+        "prediction_mode": "vt_pred",
+        "threshold": 0.1512,
+        "smooth": false
+      },
+      "threshold_rule": {
+        "score_field": "ensemble_mean_unsmoothed_probability",
+        "operator": ">=",
+        "value": 0.1512,
+        "mode": "vt_pred",
+        "provenance": "https://github.com/UberClifford/BepiPred-3.0/blob/98bedf2471e04766c981585180c20da7961c6804/bp3/bepipred3.py#L479",
+        "verified_by": "source inspection; inference pending"
+      },
+      "supported_devices": [],
+      "resource_class": "unverified",
+      "enabled": false,
+      "status": "test_failed",
+      "last_smoke_test": {
+        "status": "failed",
+        "date": "2026-12-07",
+        "device": "cpu",
+        "network_mode": "none",
+        "evidence_directory": "vendor/bepipred3/offline-smoke-2",
+        "image_digest": "sha256:f61d42742cd1e0abd65f4ac3313078ce5fc33e525c08bf042a8bbf93900258b3",
+        "elapsed_seconds": 638.84195,
+        "peak_memory_bytes": 1628360704,
+        "exit_code": 1,
+        "oom_killed": false,
+        "error": "OSError: [Errno 12] Cannot allocate memory"
+      },
+      "limitations": [
+        "Actual offline fixture inference failed while loading checkpoint storage; no successful prediction or repeatability evidence.",
+        "Supported devices and maximum input length are unverified.",
+        "Do not infer a 1022-residue limit from ESM convention; validate actual pinned behavior, reject any output truncation."
+      ],
+      "blockers": [
+        {
+          "code": "test_failed",
+          "detail": "Pinned source, fold and ESM-2 assets acquired; offline image built. Actual CPU run failed: OSError [Errno 12] Cannot allocate memory. Native Celery sandbox is also not qualified.",
+          "remediation": "Retry unchanged pinned artifacts on a quiet adequately provisioned host; diagnose allocation failure without assuming cgroup OOM. Complete verified per-attempt production sandbox before enabling.",
+          "human_action_required": true
+        }
+      ],
+      "entrypoint": {
+        "argv_template": [
+          "python",
+          "bepipred3_CLI.py",
+          "-i",
+          "{input_fasta}",
+          "-o",
+          "{output_dir}",
+          "-pred",
+          "vt_pred"
+        ],
+        "status": "source_documented_not_executed"
+      },
+      "evidence_refs": [
+        "locks/upstream-audit.json#/repositories/bepipred3"
+      ],
+      "fixture": {
+        "path": "example_antigens/example_antigens.fasta",
+        "status": "source_tree_only_not_run"
+      },
+      "limits": {
+        "max_residues": null,
+        "max_targets": null
+      }
+    },
+    {
+      "id": "kolaskar",
+      "display_name": "Kolaskar-Tongaonkar",
+      "family": "iedb_sequence",
+      "algorithm_version": null,
+      "profile": "core",
+      "category": "predictor",
+      "upstream_url": "https://tools.iedb.org/bcell/download/",
+      "revision": null,
+      "image_digest": null,
+      "model_hashes": {},
+      "license_status": "review_required",
+      "license_reference": "https://tools.iedb.org/bcell/download/",
+      "license_details": {
+        "code": {
+          "identifier": "unverified",
+          "status": "unverified",
+          "notes": "No verified license authorizes this exact local distribution."
+        },
+        "weights": {
+          "status": "unverified",
+          "notes": "No model bytes acquired or hashed in Phase 0; code license does not establish external model terms."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "notes": "Runtime dependency license and version audit required before deployment."
+        }
+      },
+      "input_types": [
+        "FASTA"
+      ],
+      "output_kind": "residue_scores",
+      "default_parameters": {},
+      "threshold_rule": null,
+      "supported_devices": [],
+      "resource_class": "unverified",
+      "enabled": false,
+      "status": "needs_license",
+      "last_smoke_test": null,
+      "limitations": [
+        "No local inference or offline smoke test has run.",
+        "Supported devices and maximum input length are unverified."
+      ],
+      "blockers": [
+        {
+          "code": "needs_license",
+          "detail": "Legacy page requires acceptance for NetMHC 3.0 plus Non-Profit OSL 3.0 despite B-cell heading. NG download page returned an application shell; no standalone archive acquired.",
+          "remediation": "Human: clarify applicable IEDB package terms and obtain exact standalone release. Then inspect selectors, windows, edge treatment and threshold implementation.",
+          "human_action_required": true
+        }
+      ],
+      "entrypoint": {
+        "argv_template": null,
+        "status": "unverified"
+      },
+      "evidence_refs": [
+        "locks/upstream-audit.json#/pages/iedb_sequence"
+      ],
+      "fixture": {
+        "path": null,
+        "status": "source_tree_only_not_run"
+      },
+      "limits": {
+        "max_residues": null,
+        "max_targets": null
+      }
+    },
+    {
+      "id": "epidope",
+      "display_name": "EpiDope",
+      "family": "epidope",
+      "algorithm_version": null,
+      "profile": "core",
+      "category": "predictor",
+      "upstream_url": "https://github.com/rnajena/EpiDope",
+      "revision": "820e4bc90e533d6ab656f33375aa34eb81ccca8b",
+      "image_digest": null,
+      "model_hashes": {},
+      "license_status": "review_required",
+      "license_reference": "https://github.com/rnajena/EpiDope/blob/820e4bc90e533d6ab656f33375aa34eb81ccca8b/README.md",
+      "license_details": {
+        "code": {
+          "identifier": "MIT",
+          "status": "source_notice_reviewed",
+          "notes": "Root LICENSE verified; separately supplied ELMo weights and dependencies require individual review."
+        },
+        "weights": {
+          "status": "unverified",
+          "notes": "No model bytes acquired or hashed in Phase 0; code license does not establish external model terms."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "notes": "Runtime dependency license and version audit required before deployment."
+        }
+      },
+      "input_types": [
+        "FASTA"
+      ],
+      "output_kind": "native_intervals_and_residue_scores",
+      "default_parameters": {},
+      "threshold_rule": null,
+      "supported_devices": [],
+      "resource_class": "unverified",
+      "enabled": false,
+      "status": "needs_threshold",
+      "last_smoke_test": null,
+      "limitations": [
+        "No local inference or offline smoke test has run.",
+        "Supported devices and maximum input length are unverified.",
+        "Files named .csv are tab-separated. Native coordinates are 1-based inclusive; original native >=9-residue rule must not be replaced by 15-residue slices."
+      ],
+      "blockers": [
+        {
+          "code": "needs_threshold",
+          "detail": "Source disagrees at equality: score_bool uses >0.818, native output_results uses >=0.818 and >=9-residue regions. Weights and legacy runtime not tested.",
+          "remediation": "Define an explicit source-faithful native-region versus residue-call policy; preserve native length filtering. Review ELMo/model terms, pin all assets and run offline fixture.",
+          "human_action_required": true
+        }
+      ],
+      "entrypoint": {
+        "argv_template": [
+          "epidope",
+          "-i",
+          "{input_fasta}",
+          "-o",
+          "{output_dir}"
+        ],
+        "status": "source_documented_not_executed"
+      },
+      "evidence_refs": [
+        "locks/upstream-audit.json#/repositories/epidope"
+      ],
+      "fixture": {
+        "path": null,
+        "status": "source_tree_only_not_run"
+      },
+      "limits": {
+        "max_residues": null,
+        "max_targets": null
+      }
+    },
+    {
+      "id": "sema1d",
+      "display_name": "SEMA-1D",
+      "family": "sema",
+      "algorithm_version": "2.0",
+      "profile": "core",
+      "category": "predictor",
+      "upstream_url": "https://github.com/AIRI-Institute/SEMAi",
+      "revision": "a153165133062ec17740f12c67ad172b06693a81",
+      "image_digest": null,
+      "model_hashes": {},
+      "license_status": "review_required",
+      "license_reference": "https://github.com/AIRI-Institute/SEMAi/blob/a153165133062ec17740f12c67ad172b06693a81/README.md",
+      "license_details": {
+        "code": {
+          "identifier": "MIT (README notice)",
+          "status": "source_notice_reviewed",
+          "notes": "README includes MIT grant with AYLIEN 2016 notice; external SEMA/Foldseek/SaProt weights not automatically covered."
+        },
+        "weights": {
+          "status": "unverified",
+          "notes": "No model bytes acquired or hashed in Phase 0; code license does not establish external model terms."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "notes": "Runtime dependency license and version audit required before deployment."
+        }
+      },
+      "input_types": [
+        "FASTA"
+      ],
+      "output_kind": "residue_scores",
+      "default_parameters": {},
+      "threshold_rule": null,
+      "supported_devices": [],
+      "resource_class": "unverified",
+      "enabled": false,
+      "status": "needs_threshold",
+      "last_smoke_test": null,
+      "limitations": [
+        "No local inference or offline smoke test has run.",
+        "Supported devices and maximum input length are unverified."
+      ],
+      "blockers": [
+        {
+          "code": "needs_threshold",
+          "detail": "Pinned README identifies SEMA 2.0 and notebook entrypoints; scores are log-scaled expected contacts, with no binary cutoff verified. External weights and their terms remain unverified.",
+          "remediation": "Human: approve scientifically justified threshold policy and weight terms. Inspect notebooks, prefetch five checkpoints per mode and base models, test isolated runtime offline.",
+          "human_action_required": true
+        }
+      ],
+      "entrypoint": {
+        "argv_template": null,
+        "status": "notebook_only",
+        "path": "epitopes_prediction/SEMA_1D/SEMA-1D_inference.ipynb"
+      },
+      "evidence_refs": [
+        "locks/upstream-audit.json#/repositories/sema"
+      ],
+      "fixture": {
+        "path": "epitopes_prediction/data/test_pdb.pdb",
+        "status": "source_tree_only_not_run"
+      },
+      "limits": {
+        "max_residues": null,
+        "max_targets": null
+      }
+    },
+    {
+      "id": "discotope3",
+      "display_name": "DiscoTope 3.0",
+      "family": "discotope",
+      "algorithm_version": "3.0",
+      "profile": "core",
+      "category": "predictor",
+      "upstream_url": "https://github.com/Magnushhoie/DiscoTope-3.0",
+      "revision": "35d9f2e55f97eaba2a7acefbc394db58fb9670bc",
+      "image_digest": null,
+      "model_hashes": {},
+      "license_status": "review_required",
+      "license_reference": "https://github.com/Magnushhoie/DiscoTope-3.0/blob/35d9f2e55f97eaba2a7acefbc394db58fb9670bc/README.md",
+      "license_details": {
+        "code": {
+          "identifier": "CC-BY-NC-4.0",
+          "status": "source_notice_reviewed",
+          "notes": "Root LICENSE verified; ESM-IF1 and external/model assets reviewed separately."
+        },
+        "weights": {
+          "status": "unverified",
+          "notes": "No model bytes acquired or hashed in Phase 0; code license does not establish external model terms."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "notes": "Runtime dependency license and version audit required before deployment."
+        }
+      },
+      "input_types": [
+        "PDB"
+      ],
+      "output_kind": "residue_scores",
+      "default_parameters": {
+        "calibrated_score_epi_threshold": 0.9
+      },
+      "threshold_rule": {
+        "score_field": "calibrated_score",
+        "operator": ">=",
+        "value": 0.9,
+        "provenance": "https://github.com/Magnushhoie/DiscoTope-3.0/blob/35d9f2e55f97eaba2a7acefbc394db58fb9670bc/discotope3/main.py#L465",
+        "verified_by": "source inspection; inference pending"
+      },
+      "supported_devices": [],
+      "resource_class": "unverified",
+      "enabled": false,
+      "status": "needs_artifact",
+      "last_smoke_test": null,
+      "limitations": [
+        "No local inference or offline smoke test has run.",
+        "Supported devices and maximum input length are unverified.",
+        "User must declare solved versus alphafold; map tool-relative indices to immutable original residues."
+      ],
+      "blockers": [
+        {
+          "code": "needs_artifact",
+          "detail": "Pinned source confirms calibrated_score >=0.90 and solved/alphafold argument; models.zip and ESM-IF1 assets not acquired/hashed or tested.",
+          "remediation": "Review model/dependency terms, fetch exact assets and test selected-chain output mapping and offline inference.",
+          "human_action_required": false
+        }
+      ],
+      "entrypoint": {
+        "argv_template": [
+          "python",
+          "discotope3/main.py",
+          "--pdb_or_zip_file",
+          "{chain_pdb}",
+          "--out_dir",
+          "{output_dir}",
+          "--struc_type",
+          "{declared_structure_type}"
+        ],
+        "status": "source_documented_not_executed"
+      },
+      "evidence_refs": [
+        "locks/upstream-audit.json#/repositories/discotope3"
+      ],
+      "fixture": {
+        "path": "data/example_pdbs_solved/7c4s.pdb",
+        "status": "source_tree_only_not_run"
+      },
+      "limits": {
+        "max_residues": null,
+        "max_targets": null
+      }
+    },
+    {
+      "id": "ellipro",
+      "display_name": "ElliPro",
+      "family": "ellipro",
+      "algorithm_version": null,
+      "profile": "core",
+      "category": "predictor",
+      "upstream_url": "https://tools.iedb.org/ellipro/download/",
+      "revision": null,
+      "image_digest": null,
+      "model_hashes": {},
+      "license_status": "review_required",
+      "license_reference": "https://tools.iedb.org/ellipro/download/",
+      "license_details": {
+        "code": {
+          "identifier": "unverified",
+          "status": "unverified",
+          "notes": "No verified license authorizes this exact local distribution."
+        },
+        "weights": {
+          "status": "unverified",
+          "notes": "No model bytes acquired or hashed in Phase 0; code license does not establish external model terms."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "notes": "Runtime dependency license and version audit required before deployment."
+        }
+      },
+      "input_types": [
+        "PDB"
+      ],
+      "output_kind": "native_intervals_and_discontinuous_clusters",
+      "default_parameters": {},
+      "threshold_rule": null,
+      "supported_devices": [],
+      "resource_class": "unverified",
+      "enabled": false,
+      "status": "needs_license",
+      "last_smoke_test": null,
+      "limitations": [
+        "No local inference or offline smoke test has run.",
+        "Supported devices and maximum input length are unverified."
+      ],
+      "blockers": [
+        {
+          "code": "needs_license",
+          "detail": "Official ElliPro standalone page displays NetMHC 3.0 agreement plus Non-Profit OSL 3.0. No license acceptance performed; JAR not acquired.",
+          "remediation": "Human: obtain IEDB clarification and authorized ElliPro JAR/NG package, then discover help/output and run real chain fixture.",
+          "human_action_required": true
+        }
+      ],
+      "entrypoint": {
+        "argv_template": null,
+        "status": "unverified"
+      },
+      "evidence_refs": [
+        "locks/upstream-audit.json#/pages/ellipro"
+      ],
+      "fixture": {
+        "path": null,
+        "status": "source_tree_only_not_run"
+      },
+      "limits": {
+        "max_residues": null,
+        "max_targets": null
+      }
+    },
+    {
+      "id": "scannet",
+      "display_name": "ScanNet epitope mode",
+      "family": "scannet",
+      "algorithm_version": null,
+      "profile": "core",
+      "category": "predictor",
+      "upstream_url": "https://github.com/jertubiana/ScanNet",
+      "revision": "a61623cd98d243c2ff4cd03fc3619d2d22ec50e7",
+      "image_digest": null,
+      "model_hashes": {},
+      "license_status": "review_required",
+      "license_reference": "https://github.com/jertubiana/ScanNet/blob/a61623cd98d243c2ff4cd03fc3619d2d22ec50e7/README.md",
+      "license_details": {
+        "code": {
+          "identifier": "Apache-2.0",
+          "status": "source_notice_reviewed",
+          "notes": "Root LICENSE verified; checkpoint/dependency terms and attribution still require review."
+        },
+        "weights": {
+          "status": "unverified",
+          "notes": "No model bytes acquired or hashed in Phase 0; code license does not establish external model terms."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "notes": "Runtime dependency license and version audit required before deployment."
+        }
+      },
+      "input_types": [
+        "PDB"
+      ],
+      "output_kind": "residue_scores",
+      "default_parameters": {
+        "mode": "epitope",
+        "use_msa": false
+      },
+      "threshold_rule": null,
+      "supported_devices": [],
+      "resource_class": "unverified",
+      "enabled": false,
+      "status": "needs_threshold",
+      "last_smoke_test": null,
+      "limitations": [
+        "No local inference or offline smoke test has run.",
+        "Supported devices and maximum input length are unverified."
+      ],
+      "blockers": [
+        {
+          "code": "needs_threshold",
+          "detail": "Epitope/noMSA mode verified. Chimera visualization levels [0.05,...,0.35] are not a unique binary decision rule. Model/runtime/weight terms not tested.",
+          "remediation": "Human: approve documented epitope classification policy. Audit PAI_noMSA checkpoint terms and isolate legacy TensorFlow/Keras before offline inference.",
+          "human_action_required": true
+        }
+      ],
+      "entrypoint": {
+        "argv_template": [
+          "python",
+          "predict_bindingsites.py",
+          "{chain_pdb}_{normalized_chain}",
+          "--mode",
+          "epitope",
+          "--noMSA"
+        ],
+        "status": "source_documented_not_executed"
+      },
+      "evidence_refs": [
+        "locks/upstream-audit.json#/repositories/scannet"
+      ],
+      "fixture": {
+        "path": null,
+        "status": "source_tree_only_not_run"
+      },
+      "limits": {
+        "max_residues": null,
+        "max_targets": null
+      }
+    },
+    {
+      "id": "sema3d",
+      "display_name": "SEMA-3D",
+      "family": "sema",
+      "algorithm_version": "2.0",
+      "profile": "core",
+      "category": "predictor",
+      "upstream_url": "https://github.com/AIRI-Institute/SEMAi",
+      "revision": "a153165133062ec17740f12c67ad172b06693a81",
+      "image_digest": null,
+      "model_hashes": {},
+      "license_status": "review_required",
+      "license_reference": "https://github.com/AIRI-Institute/SEMAi/blob/a153165133062ec17740f12c67ad172b06693a81/README.md",
+      "license_details": {
+        "code": {
+          "identifier": "MIT (README notice)",
+          "status": "source_notice_reviewed",
+          "notes": "README includes MIT grant with AYLIEN 2016 notice; external SEMA/Foldseek/SaProt weights not automatically covered."
+        },
+        "weights": {
+          "status": "unverified",
+          "notes": "No model bytes acquired or hashed in Phase 0; code license does not establish external model terms."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "notes": "Runtime dependency license and version audit required before deployment."
+        }
+      },
+      "input_types": [
+        "PDB"
+      ],
+      "output_kind": "residue_scores",
+      "default_parameters": {},
+      "threshold_rule": null,
+      "supported_devices": [],
+      "resource_class": "unverified",
+      "enabled": false,
+      "status": "needs_threshold",
+      "last_smoke_test": null,
+      "limitations": [
+        "No local inference or offline smoke test has run.",
+        "Supported devices and maximum input length are unverified."
+      ],
+      "blockers": [
+        {
+          "code": "needs_threshold",
+          "detail": "Pinned README identifies SEMA 2.0 and notebook entrypoints; scores are log-scaled expected contacts, with no binary cutoff verified. External weights and their terms remain unverified.",
+          "remediation": "Human: approve scientifically justified threshold policy and weight terms. Inspect notebooks, prefetch five checkpoints per mode and base models, test isolated runtime offline.",
+          "human_action_required": true
+        }
+      ],
+      "entrypoint": {
+        "argv_template": null,
+        "status": "notebook_only",
+        "path": "epitopes_prediction/SEMA_3D/SEMA-3D_inference.ipynb"
+      },
+      "evidence_refs": [
+        "locks/upstream-audit.json#/repositories/sema"
+      ],
+      "fixture": {
+        "path": "epitopes_prediction/data/test_pdb.pdb",
+        "status": "source_tree_only_not_run"
+      },
+      "limits": {
+        "max_residues": null,
+        "max_targets": null
+      }
+    },
+    {
+      "id": "graphbepi",
+      "display_name": "GraphBepi",
+      "family": "graphbepi",
+      "algorithm_version": null,
+      "profile": "core",
+      "category": "predictor",
+      "upstream_url": "https://github.com/biomed-AI/GraphBepi",
+      "revision": "a790e4d3fc1ebc1647423e3fa77a2d64fd23679d",
+      "image_digest": null,
+      "model_hashes": {},
+      "license_status": "review_required",
+      "license_reference": "https://github.com/biomed-AI/GraphBepi/blob/a790e4d3fc1ebc1647423e3fa77a2d64fd23679d/README.md",
+      "license_details": {
+        "code": {
+          "identifier": "unverified",
+          "status": "unverified",
+          "notes": "No verified license authorizes this exact local distribution."
+        },
+        "weights": {
+          "status": "unverified",
+          "notes": "No model bytes acquired or hashed in Phase 0; code license does not establish external model terms."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "notes": "Runtime dependency license and version audit required before deployment."
+        }
+      },
+      "input_types": [
+        "PDB"
+      ],
+      "output_kind": "residue_scores",
+      "default_parameters": {
+        "threshold": 0.1763
+      },
+      "threshold_rule": {
+        "score_field": "pred",
+        "operator": ">",
+        "value": 0.1763,
+        "provenance": "https://github.com/biomed-AI/GraphBepi/blob/a790e4d3fc1ebc1647423e3fa77a2d64fd23679d/test.py#L127",
+        "verified_by": "source inspection; inference pending"
+      },
+      "supported_devices": [],
+      "resource_class": "unverified",
+      "enabled": false,
+      "status": "needs_license",
+      "last_smoke_test": null,
+      "limitations": [
+        "No local inference or offline smoke test has run.",
+        "Supported devices and maximum input length are unverified.",
+        "PDB path only; no ESMFold/remote structural prediction."
+      ],
+      "blockers": [
+        {
+          "code": "needs_license",
+          "detail": "Root LICENSE request returned gh: Not Found (HTTP 404); recursive tree has no license file. Checkpoint present in tree; permission not established.",
+          "remediation": "Human: request code/checkpoint permission from authors. Audit DSSP/ESM terms, then GPU runtime and offline selected-PDB fixture.",
+          "human_action_required": true
+        }
+      ],
+      "entrypoint": {
+        "argv_template": [
+          "python",
+          "test.py",
+          "-i",
+          "{chain_pdb}",
+          "-p",
+          "--gpu",
+          "0",
+          "-o",
+          "{output_dir}"
+        ],
+        "status": "source_documented_not_executed"
+      },
+      "evidence_refs": [
+        "locks/upstream-audit.json#/repositories/graphbepi"
+      ],
+      "fixture": {
+        "path": "example/7s2r_A.pdb",
+        "status": "source_tree_only_not_run"
+      },
+      "limits": {
+        "max_residues": null,
+        "max_targets": null
+      }
+    },
+    {
+      "id": "emini",
+      "display_name": "Emini surface accessibility",
+      "family": "iedb_sequence",
+      "algorithm_version": null,
+      "profile": "optional_scale",
+      "category": "physicochemical_scale",
+      "upstream_url": "https://tools.iedb.org/bcell/download/",
+      "revision": null,
+      "image_digest": null,
+      "model_hashes": {},
+      "license_status": "review_required",
+      "license_reference": "https://tools.iedb.org/bcell/download/",
+      "license_details": {
+        "code": {
+          "identifier": "unverified",
+          "status": "unverified",
+          "notes": "No verified license authorizes this exact local distribution."
+        },
+        "weights": {
+          "status": "unverified",
+          "notes": "No model bytes acquired or hashed in Phase 0; code license does not establish external model terms."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "notes": "Runtime dependency license and version audit required before deployment."
+        }
+      },
+      "input_types": [
+        "FASTA"
+      ],
+      "output_kind": "residue_scores",
+      "default_parameters": {},
+      "threshold_rule": null,
+      "supported_devices": [],
+      "resource_class": "unverified",
+      "enabled": false,
+      "status": "needs_license",
+      "last_smoke_test": null,
+      "limitations": [
+        "No local inference or offline smoke test has run.",
+        "Supported devices and maximum input length are unverified.",
+        "Physicochemical scale, not independent calibrated epitope predictor; no arbitrary binary cutoff."
+      ],
+      "blockers": [
+        {
+          "code": "needs_license",
+          "detail": "Legacy page requires acceptance for NetMHC 3.0 plus Non-Profit OSL 3.0 despite B-cell heading. NG download page returned an application shell; no standalone archive acquired.",
+          "remediation": "Human: clarify applicable IEDB package terms and obtain exact standalone release. Then inspect selectors, windows, edge treatment and threshold implementation.",
+          "human_action_required": true
+        }
+      ],
+      "entrypoint": {
+        "argv_template": null,
+        "status": "unverified"
+      },
+      "evidence_refs": [
+        "locks/upstream-audit.json#/pages/iedb_sequence"
+      ],
+      "fixture": {
+        "path": null,
+        "status": "source_tree_only_not_run"
+      },
+      "limits": {
+        "max_residues": null,
+        "max_targets": null
+      }
+    },
+    {
+      "id": "parker",
+      "display_name": "Parker hydrophilicity",
+      "family": "iedb_sequence",
+      "algorithm_version": null,
+      "profile": "optional_scale",
+      "category": "physicochemical_scale",
+      "upstream_url": "https://tools.iedb.org/bcell/download/",
+      "revision": null,
+      "image_digest": null,
+      "model_hashes": {},
+      "license_status": "review_required",
+      "license_reference": "https://tools.iedb.org/bcell/download/",
+      "license_details": {
+        "code": {
+          "identifier": "unverified",
+          "status": "unverified",
+          "notes": "No verified license authorizes this exact local distribution."
+        },
+        "weights": {
+          "status": "unverified",
+          "notes": "No model bytes acquired or hashed in Phase 0; code license does not establish external model terms."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "notes": "Runtime dependency license and version audit required before deployment."
+        }
+      },
+      "input_types": [
+        "FASTA"
+      ],
+      "output_kind": "residue_scores",
+      "default_parameters": {},
+      "threshold_rule": null,
+      "supported_devices": [],
+      "resource_class": "unverified",
+      "enabled": false,
+      "status": "needs_license",
+      "last_smoke_test": null,
+      "limitations": [
+        "No local inference or offline smoke test has run.",
+        "Supported devices and maximum input length are unverified.",
+        "Physicochemical scale, not independent calibrated epitope predictor; no arbitrary binary cutoff."
+      ],
+      "blockers": [
+        {
+          "code": "needs_license",
+          "detail": "Legacy page requires acceptance for NetMHC 3.0 plus Non-Profit OSL 3.0 despite B-cell heading. NG download page returned an application shell; no standalone archive acquired.",
+          "remediation": "Human: clarify applicable IEDB package terms and obtain exact standalone release. Then inspect selectors, windows, edge treatment and threshold implementation.",
+          "human_action_required": true
+        }
+      ],
+      "entrypoint": {
+        "argv_template": null,
+        "status": "unverified"
+      },
+      "evidence_refs": [
+        "locks/upstream-audit.json#/pages/iedb_sequence"
+      ],
+      "fixture": {
+        "path": null,
+        "status": "source_tree_only_not_run"
+      },
+      "limits": {
+        "max_residues": null,
+        "max_targets": null
+      }
+    },
+    {
+      "id": "chou_fasman",
+      "display_name": "Chou-Fasman beta-turn propensity",
+      "family": "iedb_sequence",
+      "algorithm_version": null,
+      "profile": "optional_scale",
+      "category": "physicochemical_scale",
+      "upstream_url": "https://tools.iedb.org/bcell/download/",
+      "revision": null,
+      "image_digest": null,
+      "model_hashes": {},
+      "license_status": "review_required",
+      "license_reference": "https://tools.iedb.org/bcell/download/",
+      "license_details": {
+        "code": {
+          "identifier": "unverified",
+          "status": "unverified",
+          "notes": "No verified license authorizes this exact local distribution."
+        },
+        "weights": {
+          "status": "unverified",
+          "notes": "No model bytes acquired or hashed in Phase 0; code license does not establish external model terms."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "notes": "Runtime dependency license and version audit required before deployment."
+        }
+      },
+      "input_types": [
+        "FASTA"
+      ],
+      "output_kind": "residue_scores",
+      "default_parameters": {},
+      "threshold_rule": null,
+      "supported_devices": [],
+      "resource_class": "unverified",
+      "enabled": false,
+      "status": "needs_license",
+      "last_smoke_test": null,
+      "limitations": [
+        "No local inference or offline smoke test has run.",
+        "Supported devices and maximum input length are unverified.",
+        "Physicochemical scale, not independent calibrated epitope predictor; no arbitrary binary cutoff."
+      ],
+      "blockers": [
+        {
+          "code": "needs_license",
+          "detail": "Legacy page requires acceptance for NetMHC 3.0 plus Non-Profit OSL 3.0 despite B-cell heading. NG download page returned an application shell; no standalone archive acquired.",
+          "remediation": "Human: clarify applicable IEDB package terms and obtain exact standalone release. Then inspect selectors, windows, edge treatment and threshold implementation.",
+          "human_action_required": true
+        }
+      ],
+      "entrypoint": {
+        "argv_template": null,
+        "status": "unverified"
+      },
+      "evidence_refs": [
+        "locks/upstream-audit.json#/pages/iedb_sequence"
+      ],
+      "fixture": {
+        "path": null,
+        "status": "source_tree_only_not_run"
+      },
+      "limits": {
+        "max_residues": null,
+        "max_targets": null
+      }
+    },
+    {
+      "id": "karplus_schulz",
+      "display_name": "Karplus-Schulz flexibility",
+      "family": "iedb_sequence",
+      "algorithm_version": null,
+      "profile": "optional_scale",
+      "category": "physicochemical_scale",
+      "upstream_url": "https://tools.iedb.org/bcell/download/",
+      "revision": null,
+      "image_digest": null,
+      "model_hashes": {},
+      "license_status": "review_required",
+      "license_reference": "https://tools.iedb.org/bcell/download/",
+      "license_details": {
+        "code": {
+          "identifier": "unverified",
+          "status": "unverified",
+          "notes": "No verified license authorizes this exact local distribution."
+        },
+        "weights": {
+          "status": "unverified",
+          "notes": "No model bytes acquired or hashed in Phase 0; code license does not establish external model terms."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "notes": "Runtime dependency license and version audit required before deployment."
+        }
+      },
+      "input_types": [
+        "FASTA"
+      ],
+      "output_kind": "residue_scores",
+      "default_parameters": {},
+      "threshold_rule": null,
+      "supported_devices": [],
+      "resource_class": "unverified",
+      "enabled": false,
+      "status": "needs_license",
+      "last_smoke_test": null,
+      "limitations": [
+        "No local inference or offline smoke test has run.",
+        "Supported devices and maximum input length are unverified.",
+        "Physicochemical scale, not independent calibrated epitope predictor; no arbitrary binary cutoff."
+      ],
+      "blockers": [
+        {
+          "code": "needs_license",
+          "detail": "Legacy page requires acceptance for NetMHC 3.0 plus Non-Profit OSL 3.0 despite B-cell heading. NG download page returned an application shell; no standalone archive acquired.",
+          "remediation": "Human: clarify applicable IEDB package terms and obtain exact standalone release. Then inspect selectors, windows, edge treatment and threshold implementation.",
+          "human_action_required": true
+        }
+      ],
+      "entrypoint": {
+        "argv_template": null,
+        "status": "unverified"
+      },
+      "evidence_refs": [
+        "locks/upstream-audit.json#/pages/iedb_sequence"
+      ],
+      "fixture": {
+        "path": null,
+        "status": "source_tree_only_not_run"
+      },
+      "limits": {
+        "max_residues": null,
+        "max_targets": null
+      }
+    },
+    {
+      "id": "abcpred",
+      "display_name": "ABCpred",
+      "family": "abcpred",
+      "algorithm_version": null,
+      "profile": "optional_legacy",
+      "category": "predictor",
+      "upstream_url": "https://webs.iiitd.edu.in/raghava/gpsr/Standalone_softwares.htm",
+      "revision": null,
+      "image_digest": null,
+      "model_hashes": {},
+      "license_status": "review_required",
+      "license_reference": "https://webs.iiitd.edu.in/raghava/gpsr/Standalone_softwares.htm",
+      "license_details": {
+        "code": {
+          "identifier": "unverified",
+          "status": "unverified",
+          "notes": "No verified license authorizes this exact local distribution."
+        },
+        "weights": {
+          "status": "unverified",
+          "notes": "No model bytes acquired or hashed in Phase 0; code license does not establish external model terms."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "notes": "Runtime dependency license and version audit required before deployment."
+        }
+      },
+      "input_types": [
+        "FASTA"
+      ],
+      "output_kind": "residue_scores",
+      "default_parameters": {},
+      "threshold_rule": null,
+      "supported_devices": [],
+      "resource_class": "unverified",
+      "enabled": false,
+      "status": "needs_artifact",
+      "last_smoke_test": null,
+      "limitations": [
+        "No local inference or offline smoke test has run.",
+        "Supported devices and maximum input length are unverified."
+      ],
+      "blockers": [
+        {
+          "code": "needs_artifact",
+          "detail": "Official GPSR page describes ABCpred standalone but no exact authorized archive/executable was acquired or tested.",
+          "remediation": "Human: obtain original ABCpred archive and terms; inspect actual executable rather than trusting historical mismatched command example.",
+          "human_action_required": true
+        }
+      ],
+      "entrypoint": {
+        "argv_template": null,
+        "status": "unverified"
+      },
+      "evidence_refs": [
+        "locks/upstream-audit.json#/pages/abcpred"
+      ],
+      "fixture": {
+        "path": null,
+        "status": "source_tree_only_not_run"
+      },
+      "limits": {
+        "max_residues": null,
+        "max_targets": null
+      }
+    },
+    {
+      "id": "bcepred",
+      "display_name": "BcePred",
+      "family": "bcepred",
+      "algorithm_version": null,
+      "profile": "optional_legacy",
+      "category": "predictor",
+      "upstream_url": "https://webs.iiitd.edu.in/raghava/bcepred/",
+      "revision": null,
+      "image_digest": null,
+      "model_hashes": {},
+      "license_status": "review_required",
+      "license_reference": "https://webs.iiitd.edu.in/raghava/bcepred/",
+      "license_details": {
+        "code": {
+          "identifier": "unverified",
+          "status": "unverified",
+          "notes": "No verified license authorizes this exact local distribution."
+        },
+        "weights": {
+          "status": "unverified",
+          "notes": "No model bytes acquired or hashed in Phase 0; code license does not establish external model terms."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "notes": "Runtime dependency license and version audit required before deployment."
+        }
+      },
+      "input_types": [
+        "FASTA"
+      ],
+      "output_kind": "residue_scores",
+      "default_parameters": {},
+      "threshold_rule": null,
+      "supported_devices": [],
+      "resource_class": "unverified",
+      "enabled": false,
+      "status": "needs_artifact",
+      "last_smoke_test": null,
+      "limitations": [
+        "No local inference or offline smoke test has run.",
+        "Supported devices and maximum input length are unverified."
+      ],
+      "blockers": [
+        {
+          "code": "needs_artifact",
+          "detail": "Official page links OSDDlinux for standalone/local version and describes combined-property 2.38 threshold; exact engine and its boundary semantics remain unverified.",
+          "remediation": "Human: obtain BcePred offline distribution and terms; verify requested property configuration and actual output coordinates.",
+          "human_action_required": true
+        }
+      ],
+      "entrypoint": {
+        "argv_template": null,
+        "status": "unverified"
+      },
+      "evidence_refs": [
+        "locks/upstream-audit.json#/pages/bcepred"
+      ],
+      "fixture": {
+        "path": null,
+        "status": "source_tree_only_not_run"
+      },
+      "limits": {
+        "max_residues": null,
+        "max_targets": null
+      }
+    },
+    {
+      "id": "ibce_el",
+      "display_name": "iBCE-EL",
+      "family": "ibce_el",
+      "algorithm_version": null,
+      "profile": "optional_legacy",
+      "category": "predictor",
+      "upstream_url": "http://thegleelab.org/iBCE-EL/",
+      "revision": null,
+      "image_digest": null,
+      "model_hashes": {},
+      "license_status": "review_required",
+      "license_reference": "http://thegleelab.org/iBCE-EL/",
+      "license_details": {
+        "code": {
+          "identifier": "unverified",
+          "status": "unverified",
+          "notes": "No verified license authorizes this exact local distribution."
+        },
+        "weights": {
+          "status": "unverified",
+          "notes": "No model bytes acquired or hashed in Phase 0; code license does not establish external model terms."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "notes": "Runtime dependency license and version audit required before deployment."
+        }
+      },
+      "input_types": [
+        "PEPTIDE"
+      ],
+      "output_kind": "residue_scores",
+      "default_parameters": {},
+      "threshold_rule": null,
+      "supported_devices": [],
+      "resource_class": "unverified",
+      "enabled": false,
+      "status": "needs_artifact",
+      "last_smoke_test": null,
+      "limitations": [
+        "No local inference or offline smoke test has run.",
+        "Supported devices and maximum input length are unverified."
+      ],
+      "blockers": [
+        {
+          "code": "needs_artifact",
+          "detail": "Official page describes a web-based peptide classifier; no standalone engine, code license or model archive verified.",
+          "remediation": "Human: request local code, complete models, license and peptide-output specification from authors; no web prediction fallback.",
+          "human_action_required": true
+        }
+      ],
+      "entrypoint": {
+        "argv_template": null,
+        "status": "unverified"
+      },
+      "evidence_refs": [
+        "locks/upstream-audit.json#/pages/ibce_el"
+      ],
+      "fixture": {
+        "path": null,
+        "status": "source_tree_only_not_run"
+      },
+      "limits": {
+        "max_residues": null,
+        "max_targets": null
+      }
+    },
+    {
+      "id": "discotope2",
+      "display_name": "DiscoTope 2.0",
+      "family": "discotope",
+      "algorithm_version": "2.0",
+      "profile": "optional_legacy",
+      "category": "predictor",
+      "upstream_url": "https://services.healthtech.dtu.dk/software.php",
+      "revision": null,
+      "image_digest": null,
+      "model_hashes": {},
+      "license_status": "review_required",
+      "license_reference": "https://services.healthtech.dtu.dk/software.php",
+      "license_details": {
+        "code": {
+          "identifier": "unverified",
+          "status": "unverified",
+          "notes": "No verified license authorizes this exact local distribution."
+        },
+        "weights": {
+          "status": "unverified",
+          "notes": "No model bytes acquired or hashed in Phase 0; code license does not establish external model terms."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "notes": "Runtime dependency license and version audit required before deployment."
+        }
+      },
+      "input_types": [
+        "PDB"
+      ],
+      "output_kind": "residue_scores",
+      "default_parameters": {},
+      "threshold_rule": null,
+      "supported_devices": [],
+      "resource_class": "unverified",
+      "enabled": false,
+      "status": "needs_artifact",
+      "last_smoke_test": null,
+      "limitations": [
+        "No local inference or offline smoke test has run.",
+        "Supported devices and maximum input length are unverified."
+      ],
+      "blockers": [
+        {
+          "code": "needs_artifact",
+          "detail": "Official software index lists DiscoTope 3.0 and 1.1a, not the requested 2.0 standalone release.",
+          "remediation": "Human: request authorized exact 2.0 release and terms; do not substitute 1.1a or 3.0.",
+          "human_action_required": true
+        }
+      ],
+      "entrypoint": {
+        "argv_template": null,
+        "status": "unverified"
+      },
+      "evidence_refs": [
+        "locks/upstream-audit.json#/pages/discotope2"
+      ],
+      "fixture": {
+        "path": null,
+        "status": "source_tree_only_not_run"
+      },
+      "limits": {
+        "max_residues": null,
+        "max_targets": null
+      }
+    },
+    {
+      "id": "seppa3",
+      "display_name": "SEPPA 3.0",
+      "family": "seppa",
+      "algorithm_version": "3.0",
+      "profile": "optional_legacy",
+      "category": "predictor",
+      "upstream_url": "https://doi.org/10.1093/nar/gkz413",
+      "revision": null,
+      "image_digest": null,
+      "model_hashes": {},
+      "license_status": "review_required",
+      "license_reference": "https://doi.org/10.1093/nar/gkz413",
+      "license_details": {
+        "code": {
+          "identifier": "unverified",
+          "status": "unverified",
+          "notes": "No verified license authorizes this exact local distribution."
+        },
+        "weights": {
+          "status": "unverified",
+          "notes": "No model bytes acquired or hashed in Phase 0; code license does not establish external model terms."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "notes": "Runtime dependency license and version audit required before deployment."
+        }
+      },
+      "input_types": [
+        "PDB"
+      ],
+      "output_kind": "residue_scores",
+      "default_parameters": {},
+      "threshold_rule": null,
+      "supported_devices": [],
+      "resource_class": "unverified",
+      "enabled": false,
+      "status": "needs_artifact",
+      "last_smoke_test": null,
+      "limitations": [
+        "No local inference or offline smoke test has run.",
+        "Supported devices and maximum input length are unverified."
+      ],
+      "blockers": [
+        {
+          "code": "needs_artifact",
+          "detail": "Official publication advertises a web server with batch query; this does not establish a local prediction engine.",
+          "remediation": "Human: request SEPPA 3.0 offline engine, model assets and software license from authors; publication license is not software permission.",
+          "human_action_required": true
+        }
+      ],
+      "entrypoint": {
+        "argv_template": null,
+        "status": "unverified"
+      },
+      "evidence_refs": [
+        "locks/upstream-audit.json#/pages/seppa3"
+      ],
+      "fixture": {
+        "path": null,
+        "status": "source_tree_only_not_run"
+      },
+      "limits": {
+        "max_residues": null,
+        "max_targets": null
+      }
+    },
+    {
+      "id": "jameson_wolf",
+      "display_name": "Jameson-Wolf / Protean 3D",
+      "family": "jameson_wolf",
+      "algorithm_version": null,
+      "profile": "excluded",
+      "category": "predictor",
+      "upstream_url": "https://www.dnastar.com/software/lasergene/protean-3d/",
+      "revision": null,
+      "image_digest": null,
+      "model_hashes": {},
+      "license_status": "review_required",
+      "license_reference": "https://www.dnastar.com/software/lasergene/protean-3d/",
+      "license_details": {
+        "code": {
+          "identifier": "unverified",
+          "status": "unverified",
+          "notes": "No verified license authorizes this exact local distribution."
+        },
+        "weights": {
+          "status": "unverified",
+          "notes": "No model bytes acquired or hashed in Phase 0; code license does not establish external model terms."
+        },
+        "dependencies": {
+          "status": "unverified",
+          "notes": "Runtime dependency license and version audit required before deployment."
+        }
+      },
+      "input_types": [
+        "FASTA"
+      ],
+      "output_kind": "residue_scores",
+      "default_parameters": {},
+      "threshold_rule": null,
+      "supported_devices": [],
+      "resource_class": "unverified",
+      "enabled": false,
+      "status": "disabled",
+      "last_smoke_test": null,
+      "limitations": [
+        "No local inference or offline smoke test has run.",
+        "Supported devices and maximum input length are unverified."
+      ],
+      "blockers": [
+        {
+          "code": "disabled",
+          "detail": "Official Protean 3D product page advertises licensing/trial; no lawful headless integration verified and paid software is excluded.",
+          "remediation": "No automatic action. Remain excluded unless user separately supplies lawful license and supported integration.",
+          "human_action_required": true
+        }
+      ],
+      "entrypoint": {
+        "argv_template": null,
+        "status": "unverified"
+      },
+      "evidence_refs": [
+        "locks/upstream-audit.json#/pages/jameson_wolf"
+      ],
+      "fixture": {
+        "path": null,
+        "status": "source_tree_only_not_run"
+      },
+      "limits": {
+        "max_residues": null,
+        "max_targets": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "audited_at": "2026-12-07T15:11:24.869633+00:00",
+  "scope": "Public IEDB NG download UI, license documents, release directory listings and checksum metadata only; no package retrieval or prediction requests.",
+  "status": "needs_license",
+  "readiness_changed": false,
+  "license_accepted": false,
+  "artifacts_acquired": false,
+  "metadata_transport": "urllib.request with Windows system certificate verification and 40 second request timeout. Initial requests/certifi certificate failure was not bypassed.",
+  "evidence": [
+    {
+      "requested_url": "https://nextgen-tools.iedb.org/download-all",
+      "url": "https://nextgen-tools.iedb.org/download-all",
+      "status": 200,
+      "sha256": "9f940c4fef9e6d9cf71da818081a7f2e63fc1a1d3fff61a81250931362e15dce",
+      "bytes": 77882,
+      "kind": "public_html"
+    },
+    {
+      "requested_url": "https://tools.iedb.org/ellipro/download/",
+      "url": "https://tools.iedb.org/ellipro/download/",
+      "status": 200,
+      "sha256": "988b97d586d8eca834a5a144d13222d72a3809da131fc143e6b44a0a1b04936b",
+      "bytes": 28873,
+      "kind": "public_html"
+    },
+    {
+      "requested_url": "https://nextgen-tools.iedb.org/docs/tools/bcell_sequence/",
+      "url": "https://nextgen-tools.iedb.org/docs/tools/bcell_sequence/",
+      "status": 200,
+      "sha256": "ef345bc6e3b8b327d5950110b959edefb78651b2c5ad826eac1602afa5c72218",
+      "bytes": 61633,
+      "kind": "public_html"
+    },
+    {
+      "requested_url": "https://nextgen-tools.iedb.org/main.js",
+      "url": "https://nextgen-tools.iedb.org/main.js",
+      "status": 200,
+      "sha256": "28a443a19381e00cc00455690d7b9f8da05334062c697ced2fac54b6e39a137f",
+      "bytes": 3004561,
+      "kind": "public_javascript"
+    },
+    {
+      "requested_url": "https://nextgen-tools.iedb.org/assets/LICENSES/LICENSE-NonProfitOSL3",
+      "url": "https://nextgen-tools.iedb.org/assets/LICENSES/LICENSE-NonProfitOSL3",
+      "status": 200,
+      "sha256": "7639d73ec712f737fc77eff9ee27c4c4d28465f253c940d42bdf88e31a22e94e",
+      "bytes": 11862,
+      "kind": "license_text"
+    },
+    {
+      "requested_url": "https://nextgen-tools.iedb.org/assets/LICENSES/LICENSE-DTU",
+      "url": "https://nextgen-tools.iedb.org/assets/LICENSES/LICENSE-DTU",
+      "status": 200,
+      "sha256": "5b239e4bcc3b93f142c52faaa33d0f74e7e3504c8bdf89e4d5b256a44fd64ec1",
+      "bytes": 10522,
+      "kind": "license_text"
+    },
+    {
+      "requested_url": "https://downloads.iedb.org/tools/",
+      "url": "https://downloads.iedb.org/tools/",
+      "status": 200,
+      "sha256": "9c71de491eb9a3502e3b968c3c30aed4fd716016105b59c9cb4fe5d53a28615f",
+      "bytes": 9001,
+      "kind": "public_html"
+    },
+    {
+      "requested_url": "https://downloads.iedb.org/tools/bcell/",
+      "url": "https://downloads.iedb.org/tools/bcell/",
+      "status": 200,
+      "sha256": "7c2689c8efd72e95acc8d9234abe1c8b988cdcbd5d346f7c8964debf8ee3cf5d",
+      "bytes": 7491,
+      "kind": "public_html"
+    },
+    {
+      "requested_url": "https://downloads.iedb.org/tools/ellipro/",
+      "url": "https://downloads.iedb.org/tools/ellipro/",
+      "status": 200,
+      "sha256": "6bd6eb98f6502c4f8849219ecfc8fa0877e69e204f9e8915ef0a2c1761c8f74b",
+      "bytes": 6881,
+      "kind": "public_html"
+    },
+    {
+      "requested_url": "https://downloads.iedb.org/",
+      "url": "https://downloads.iedb.org/",
+      "status": 200,
+      "sha256": "c1fe137411ed0257bc20c3de8f4a8433e4137fe234d075a8aff8a9240cd8a233",
+      "bytes": 7113,
+      "kind": "public_html"
+    },
+    {
+      "requested_url": "https://downloads.iedb.org/nextgen-tools/",
+      "url": "https://downloads.iedb.org/nextgen-tools/",
+      "status": 200,
+      "sha256": "ad2861d2a23a2cc05d2df42352dfac5acdad07dd38a45920cd5e38b38f677407",
+      "bytes": 10019,
+      "kind": "public_html"
+    },
+    {
+      "requested_url": "https://downloads.iedb.org/nextgen-tools/bcell_sequence/",
+      "url": "https://downloads.iedb.org/nextgen-tools/bcell_sequence/",
+      "status": 200,
+      "sha256": "b7962a416a1d647af31f9b386418495d6746a82f456a896318e61c96bae68def",
+      "bytes": 7352,
+      "kind": "public_html"
+    },
+    {
+      "requested_url": "https://downloads.iedb.org/nextgen-tools/bcell_structure/",
+      "url": "https://downloads.iedb.org/nextgen-tools/bcell_structure/",
+      "status": 200,
+      "sha256": "e6581dd4a9d8f764f01fec15734b8b33896eca9b226314779916551915f080b6",
+      "bytes": 7571,
+      "kind": "public_html"
+    },
+    {
+      "requested_url": "https://downloads.iedb.org/tools/bcell/3.1/",
+      "url": "https://downloads.iedb.org/tools/bcell/3.1/",
+      "status": 200,
+      "sha256": "d4717ee3ef1da14ecc110b4730bfa79f57979169b48fc26f6034be6631869d65",
+      "bytes": 6920,
+      "kind": "public_html"
+    },
+    {
+      "requested_url": "https://downloads.iedb.org/tools/ellipro/1.0/",
+      "url": "https://downloads.iedb.org/tools/ellipro/1.0/",
+      "status": 200,
+      "sha256": "9bdecb7476284253d7d387aef9e438a103d5889eeebf728184960e6f3615fdfb",
+      "bytes": 6907,
+      "kind": "public_html"
+    },
+    {
+      "requested_url": "https://downloads.iedb.org/nextgen-tools/bcell_sequence/v0.1.2-beta/",
+      "url": "https://downloads.iedb.org/nextgen-tools/bcell_sequence/v0.1.2-beta/",
+      "status": 200,
+      "sha256": "1d76fc26c41214dea2234b919a390a41f63b0007a3b80b993c3dcc3c84705608",
+      "bytes": 7014,
+      "kind": "public_html"
+    },
+    {
+      "requested_url": "https://downloads.iedb.org/nextgen-tools/bcell_structure/v0.1.3-beta/",
+      "url": "https://downloads.iedb.org/nextgen-tools/bcell_structure/v0.1.3-beta/",
+      "status": 200,
+      "sha256": "81df1dc9378274033fa3ac00d21c747e3a81d7e116e867b44c00f8631501ba7b",
+      "bytes": 7018,
+      "kind": "public_html"
+    },
+    {
+      "requested_url": "https://downloads.iedb.org/tools/bcell/3.1/MD5SUM",
+      "url": "https://downloads.iedb.org/tools/bcell/3.1/MD5SUM",
+      "status": 200,
+      "sha256": "a484083256c76a0d9f1edc4544d40c97605110c3ec127578dab1d1d7015585fb",
+      "bytes": 62,
+      "kind": "checksum_metadata"
+    },
+    {
+      "requested_url": "https://downloads.iedb.org/tools/ellipro/1.0/MD5SUM",
+      "url": "https://downloads.iedb.org/tools/ellipro/1.0/MD5SUM",
+      "status": 200,
+      "sha256": "c7104738eddaab3231045236d85d9c78ebc6db190f99e65841593067d7433731",
+      "bytes": 52,
+      "kind": "checksum_metadata"
+    },
+    {
+      "requested_url": "https://downloads.iedb.org/nextgen-tools/bcell_sequence/v0.1.2-beta/MD5SUM",
+      "url": "https://downloads.iedb.org/nextgen-tools/bcell_sequence/v0.1.2-beta/MD5SUM",
+      "status": 200,
+      "sha256": "07598d7177f5bc3c34374972b549908fa9929c112ed9c9d8db3721cd35c81c5b",
+      "bytes": 82,
+      "kind": "checksum_metadata"
+    },
+    {
+      "requested_url": "https://downloads.iedb.org/nextgen-tools/bcell_structure/v0.1.3-beta/MD5SUM",
+      "url": "https://downloads.iedb.org/nextgen-tools/bcell_structure/v0.1.3-beta/MD5SUM",
+      "status": 200,
+      "sha256": "1e8d3d87a5317636d36bbdf3e17f900d2fe9224070bad5250c90117a777fda40",
+      "bytes": 83,
+      "kind": "checksum_metadata"
+    }
+  ],
+  "public_ui_findings": {
+    "bundle_url": "https://nextgen-tools.iedb.org/main.js",
+    "download_gate": "By downloading the tools, you are implicitly agreeing to the terms of all applicable licenses.",
+    "button_label": "Agree and Download",
+    "general_license_statement": "All standalone tools are distributed under the Non-Profit Open Software License (Non-Profit OSL) version 3.0.",
+    "additional_license_statement": "Some tools, developed in coordination with the Technical University of Denmark, are distributed with additional terms and conditions.",
+    "package_scope_unresolved": "UI does not explicitly map additional DTU terms to individual B-cell package contents. DTU document identifies NetMHC 3.0, not B-cell sequence or ElliPro.",
+    "gate_routes_observed_not_requested": {
+      "bcell_sequence": "https://downloads.iedb.org/nextgen-tools/retrieve_package.php?tool=bcell_sequence",
+      "bcell_structure": "https://downloads.iedb.org/nextgen-tools/retrieve_package.php?tool=bcell_structure",
+      "classic_bcell": "https://downloads.iedb.org/tools/retrieve_package.php?tool=bcell",
+      "classic_ellipro": "https://downloads.iedb.org/tools/retrieve_package.php?tool=ellipro"
+    },
+    "bcell_sequence_description": "This tool wraps several scale-based and ML-based predictors to derive an epitope score for each residue of an input sequence.",
+    "bcell_structure_description": "This tool includes ElliPro and Discotope, both of which accept PDB structures as input and return residue-level scores related to epitope likelihood.",
+    "classic_ellipro_description": "This will produce the same output as the web version of the tool but does not include the initial template finding functionality. It accepts either a PDB ID or a path to a PDB file as input. Usage instructions are printed by calling the program without any parameters.",
+    "classic_ellipro_description_verified_by_execution": false
+  },
+  "license_evidence": {
+    "nonprofit_osl_url": "https://nextgen-tools.iedb.org/assets/LICENSES/LICENSE-NonProfitOSL3",
+    "dtu_url": "https://nextgen-tools.iedb.org/assets/LICENSES/LICENSE-DTU",
+    "dtu_title_excerpt": "DTU License agreement\nACADEMIC SOFTWARE LICENSE AGREEMENT FOR END-USERS AT PUBLICLY FUNDED\nACADEMIC, EDUCATION OR RESEARCH INSTITUTIONS FOR THE USE OF NetMHC 3.0\nBy downloading the Software you are consenting to be bound by and become\na party to this agreement as the \"Licensee\". If you do not agree to all\nof the terms of this agreement, you must not click the Acceptance\nbutton, not install the product nor use the product, and you do not\nbecome a LICEN",
+    "nonprofit_osl_interpretation_limit": "Do not equate the license name with an academic-only use rule. Section 17 concerns licensor representations and distribution; exact original-work notices and additional component terms remain unverified. This is evidence inventory, not legal advice."
+  },
+  "packages": [
+    {
+      "id": "bcell_sequence",
+      "listed_version": "v0.1.2-beta",
+      "index_url": "https://downloads.iedb.org/nextgen-tools/bcell_sequence/v0.1.2-beta/",
+      "listed_package_url": "https://downloads.iedb.org/nextgen-tools/bcell_sequence/v0.1.2-beta/IEDB_NG_BCELL-SEQUENCE-INPUT-v0.1.2-beta.tar.gz",
+      "listed_size_display": "7.6M",
+      "checksum_manifest_url": "https://downloads.iedb.org/nextgen-tools/bcell_sequence/v0.1.2-beta/MD5SUM",
+      "checksum_manifest_text": "6c02685708ab596559ba96f14abf6ffd  IEDB_NG_BCELL-SEQUENCE-INPUT-v0.1.2-beta.tar.gz\n",
+      "upstream_md5": "6c02685708ab596559ba96f14abf6ffd",
+      "upstream_md5_well_formed": true,
+      "downloaded": false,
+      "measured_package_sha256": null,
+      "entrypoint_verified": false,
+      "offline_inference_verified": false
+    },
+    {
+      "id": "bcell_structure",
+      "listed_version": "v0.1.3-beta",
+      "index_url": "https://downloads.iedb.org/nextgen-tools/bcell_structure/v0.1.3-beta/",
+      "listed_package_url": "https://downloads.iedb.org/nextgen-tools/bcell_structure/v0.1.3-beta/IEDB_NG_BCELL-STRUCTURE-INPUT-v0.1.3-beta.tar.gz",
+      "listed_size_display": "30M",
+      "checksum_manifest_url": "https://downloads.iedb.org/nextgen-tools/bcell_structure/v0.1.3-beta/MD5SUM",
+      "checksum_manifest_text": "315309be2f8f9655751a37f1f14e6423  IEDB_NG_BCELL-STRUCTURE-INPUT-v0.1.3-beta.tar.gz\n",
+      "upstream_md5": "315309be2f8f9655751a37f1f14e6423",
+      "upstream_md5_well_formed": true,
+      "downloaded": false,
+      "measured_package_sha256": null,
+      "entrypoint_verified": false,
+      "offline_inference_verified": false
+    },
+    {
+      "id": "classic_bcell",
+      "listed_version": "3.1",
+      "index_url": "https://downloads.iedb.org/tools/bcell/3.1/",
+      "listed_package_url": "https://downloads.iedb.org/tools/bcell/3.1/IEDB_BCell-3.1.tar.gz",
+      "listed_size_display": "91M",
+      "checksum_manifest_url": "https://downloads.iedb.org/tools/bcell/3.1/MD5SUM",
+      "checksum_manifest_text": "d60bd21d8144c31225151a6af24d0997  ./3.1/IEDB_BCell-3.1.tar.gz\n",
+      "upstream_md5": "d60bd21d8144c31225151a6af24d0997",
+      "upstream_md5_well_formed": true,
+      "downloaded": false,
+      "measured_package_sha256": null,
+      "entrypoint_verified": false,
+      "offline_inference_verified": false
+    },
+    {
+      "id": "classic_ellipro",
+      "listed_version": "1.0",
+      "index_url": "https://downloads.iedb.org/tools/ellipro/1.0/",
+      "listed_package_url": "https://downloads.iedb.org/tools/ellipro/1.0/ElliPro.jar",
+      "listed_size_display": "19M",
+      "checksum_manifest_url": "https://downloads.iedb.org/tools/ellipro/1.0/MD5SUM",
+      "checksum_manifest_text": "e96b2cc3c6b7892e386d41cebc5b62e6  ./1.0/ElliPro.jar\n",
+      "upstream_md5": "e96b2cc3c6b7892e386d41cebc5b62e6",
+      "upstream_md5_well_formed": true,
+      "downloaded": false,
+      "measured_package_sha256": null,
+      "entrypoint_verified": false,
+      "offline_inference_verified": false
+    }
+  ],
+  "unverified": [
+    "Archive contents and shipped package-specific licenses",
+    "Exact installed method versions and executable entrypoints",
+    "Dependency and weight licenses/hashes",
+    "Standalone windows, edge treatment, thresholds and output coordinates",
+    "Actual release selected by LATEST/retrieve_package.php",
+    "Real offline inference and schema mapping"
+  ],
+  "required_human_action": "Review applicable IEDB terms and ask license@iedb.org which DTU terms apply to these exact packages and intended local/container use. Obtain explicit authorization for acceptance/acquisition or supply lawfully acquired archives. Then inspect package notices, hash exact bytes, inspect README/help, and verify offline fixtures.",
+  "verification": {
+    "live_metadata_gets": 21,
+    "all_http_200": true,
+    "archive_requests": 0,
+    "prediction_requests": 0,
+    "metadata_only": true,
+    "checksum_limit": "All four published MD5 tokens have 32 hexadecimal characters. These are unverified upstream assertions, not hashes computed from acquired artifacts; require actual SHA-256 after authorized acquisition."
+  },
+  "editing_note": "apply_patch unavailable on host and deferred tool lookup unavailable; new assigned artifacts created with specialized write tool."
+}

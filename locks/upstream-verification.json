@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "phase": "source_audit_only",
+  "command": "python scripts/audit_registry_test.py",
+  "exit_code": 0,
+  "tests_run": 9,
+  "tests_passed": 9,
+  "elapsed_seconds": 0.066,
+  "predictor_inference_tests_run": 0,
+  "ready_methods": 0,
+  "source_repositories_resolved": 6,
+  "official_pages_captured": 11,
+  "limitations": [
+    "Registry verification is not a real offline predictor smoke test.",
+    "No model weights or licensed distribution acquired.",
+    "No Docker runtime, GPU or native Linux verification performed in this phase.",
+    "Initial registry byte hash failed due to Windows newline conversion; replaced with explicit canonical JSON configuration hash, then all nine tests passed."
+  ]
+}

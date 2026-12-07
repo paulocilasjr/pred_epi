@@ -1,0 +1,65 @@
+{
+  "description": "Synthetic platform-logic fixture, not predictor output or biological validation.",
+  "cases": [
+    {
+      "name": "nested_intervals_and_duplicate_method",
+      "inputs": [
+        {"method": "A", "target": "record1", "kind": "linear", "positions": [10,11,12,13,14,15,16,17,18,19,20]},
+        {"method": "B", "target": "record1", "kind": "linear", "positions": [12,13,14,15,16,17,18,19,20]},
+        {"method": "C", "target": "record1", "kind": "linear", "positions": [10,11,12,13,14,15,16,17,18,19,20]},
+        {"method": "A", "target": "record1", "kind": "linear", "positions": [10,11,12,13,14,15,16,17,18,19,20]}
+      ],
+      "exact": [
+        {"target": "record1", "kind": "linear", "positions": [10,11,12,13,14,15,16,17,18,19,20], "methods": ["A","C"]},
+        {"target": "record1", "kind": "linear", "positions": [12,13,14,15,16,17,18,19,20], "methods": ["B"]}
+      ],
+      "coverage": [
+        {"target": "record1", "kind": "linear", "positions": [10,11], "methods": ["A","C"]},
+        {"target": "record1", "kind": "linear", "positions": [12,13,14,15,16,17,18,19,20], "methods": ["A","B","C"]}
+      ]
+    },
+    {
+      "name": "same_positions_different_chains",
+      "inputs": [
+        {"method": "A", "target": "model1_chainA", "kind": "linear", "positions": [1,2,3]},
+        {"method": "B", "target": "model1_chainB", "kind": "linear", "positions": [1,2,3]}
+      ],
+      "exact": [
+        {"target": "model1_chainA", "kind": "linear", "positions": [1,2,3], "methods": ["A"]},
+        {"target": "model1_chainB", "kind": "linear", "positions": [1,2,3], "methods": ["B"]}
+      ]
+    },
+    {
+      "name": "cluster_never_becomes_a_span",
+      "inputs": [
+        {"method": "A", "target": "chainA", "kind": "discontinuous", "positions": [10,13,18]},
+        {"method": "B", "target": "chainA", "kind": "discontinuous", "positions": [13,18,21]},
+        {"method": "C", "target": "chainA", "kind": "linear", "positions": [10,11,12,13,14,15,16,17,18]}
+      ],
+      "exact": [
+        {"target": "chainA", "kind": "discontinuous", "positions": [10,13,18], "methods": ["A"]},
+        {"target": "chainA", "kind": "discontinuous", "positions": [13,18,21], "methods": ["B"]},
+        {"target": "chainA", "kind": "linear", "positions": [10,11,12,13,14,15,16,17,18], "methods": ["C"]}
+      ],
+      "cluster_comparison": {"methods": ["A","B"], "intersection": [13,18], "union": [10,13,18,21], "jaccard": 0.5}
+    },
+    {
+      "name": "segment_boundary_splits_coverage",
+      "segments": {"1": "s1", "2": "s1", "3": "s2", "4": "s2"},
+      "inputs": [
+        {"method": "A", "target": "chainA", "kind": "linear", "positions": [1,2]},
+        {"method": "A", "target": "chainA", "kind": "linear", "positions": [3,4]},
+        {"method": "B", "target": "chainA", "kind": "linear", "positions": [1,2]},
+        {"method": "B", "target": "chainA", "kind": "linear", "positions": [3,4]}
+      ],
+      "exact": [
+        {"target": "chainA", "kind": "linear", "positions": [1,2], "methods": ["A","B"]},
+        {"target": "chainA", "kind": "linear", "positions": [3,4], "methods": ["A","B"]}
+      ],
+      "coverage": [
+        {"target": "chainA", "kind": "linear", "positions": [1,2], "methods": ["A","B"]},
+        {"target": "chainA", "kind": "linear", "positions": [3,4], "methods": ["A","B"]}
+      ]
+    }
+  ]
+}

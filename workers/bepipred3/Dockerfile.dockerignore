@@ -1,0 +1,17 @@
+**
+!workers/
+!workers/**
+!backend/
+!backend/app/
+!backend/app/schemas.py
+!registry/
+!registry/tools.yaml
+!vendor/
+!vendor/bepipred3/
+!vendor/bepipred3/wheels/
+!vendor/bepipred3/wheels/**
+!vendor/bepipred3/contract-wheels/
+!vendor/bepipred3/contract-wheels/**
+!vendor/bepipred3/98bedf2471e04766c981585180c20da7961c6804/
+!vendor/bepipred3/98bedf2471e04766c981585180c20da7961c6804/**
+**/__pycache__/

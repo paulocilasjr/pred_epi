@@ -1,0 +1,8 @@
+# No GPU predictor is qualified yet. This overlay does not start a placeholder.
+# Add a real service only after license, digest, device, offline smoke and isolation gates pass.
+x-gpu-policy:
+  enabled: false
+  profile: gpu
+  maximum_concurrent_tasks_per_device: 1
+  required_gates: [nvidia-container-toolkit, device-smoke, immutable-runtime, offline-inference, attempt-isolation]
+services: {}

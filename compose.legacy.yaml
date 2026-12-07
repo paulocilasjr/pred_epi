@@ -1,0 +1,6 @@
+# No optional legacy runtime is qualified; never start a fake worker.
+x-legacy-policy:
+  enabled: false
+  profile: legacy
+  required_gates: [license-review, authorized-artifact, immutable-runtime, offline-inference, attempt-isolation]
+services: {}

@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "audited_at": "2026-12-07T14:44:52.534327+00:00",
+  "purpose": "Source-audit pins only; not an inference environment/model lock",
+  "repositories": {
+    "bepipred3": {
+      "repository": "UberClifford/BepiPred-3.0",
+      "revision": "98bedf2471e04766c981585180c20da7961c6804",
+      "files": {
+        "README.md": {
+          "sha256": "11f17aa3e8c050095522db490ee41bdc3192bf8b78a9c6b69dba78c3fc80fa03",
+          "url": "https://github.com/UberClifford/BepiPred-3.0/blob/98bedf2471e04766c981585180c20da7961c6804/README.md"
+        },
+        "requirements.txt": {
+          "sha256": "7cf556288a24e40548ebdedc17d294ef2a4e60efd988e35458bf1a2a170aa041",
+          "url": "https://github.com/UberClifford/BepiPred-3.0/blob/98bedf2471e04766c981585180c20da7961c6804/requirements.txt"
+        },
+        "bepipred3_CLI.py": {
+          "sha256": "8523ed2d329b43b173bc03283ef3a271747cadc9267bf4a4947c8945ef3c970f",
+          "url": "https://github.com/UberClifford/BepiPred-3.0/blob/98bedf2471e04766c981585180c20da7961c6804/bepipred3_CLI.py"
+        },
+        "bp3/bepipred3.py": {
+          "sha256": "3937beded7f2a8a6592e6e858d5c8e2c3084bb439d6e237d359c33a4a2c9ce95",
+          "url": "https://github.com/UberClifford/BepiPred-3.0/blob/98bedf2471e04766c981585180c20da7961c6804/bp3/bepipred3.py"
+        },
+        "pip/Version12_7/BP3/LICENSE": {
+          "sha256": "8634d303c8eaa24d445fa5942ba7268d2e3b6b5464649945e3d475948b813f70",
+          "url": "https://github.com/UberClifford/BepiPred-3.0/blob/98bedf2471e04766c981585180c20da7961c6804/pip/Version12_7/BP3/LICENSE"
+        }
+      },
+      "model_hashes": {},
+      "image_digest": null
+    },
+    "epidope": {
+      "repository": "rnajena/EpiDope",
+      "revision": "820e4bc90e533d6ab656f33375aa34eb81ccca8b",
+      "files": {
+        "README.md": {
+          "sha256": "a3e2a704e9fd5cba8235c46e5addac6782d28234d0a3a2a2bdfa4d404c380333",
+          "url": "https://github.com/rnajena/EpiDope/blob/820e4bc90e533d6ab656f33375aa34eb81ccca8b/README.md"
+        },
+        "LICENSE": {
+          "sha256": "52211ca08ea57a4318cd05c88b66b5f566f6849a7a50a5e03c1b8e821cb166fd",
+          "url": "https://github.com/rnajena/EpiDope/blob/820e4bc90e533d6ab656f33375aa34eb81ccca8b/LICENSE"
+        },
+        "Dockerfile": {
+          "sha256": "073abbd74c05152d7b12bd6f776125b24f25934d3d0e8c388052362036fced0d",
+          "url": "https://github.com/rnajena/EpiDope/blob/820e4bc90e533d6ab656f33375aa34eb81ccca8b/Dockerfile"
+        },
+        "setup.py": {
+          "sha256": "9d8c3b2c7f803f8fd6b8932afc7e603a07498b3c7c3a8ee31f66d6672708b063",
+          "url": "https://github.com/rnajena/EpiDope/blob/820e4bc90e533d6ab656f33375aa34eb81ccca8b/setup.py"
+        },
+        "epidope/cli.py": {
+          "sha256": "cd514678c1892223d6fab0b461c89506995257941a182056df87d2e9fb53965f",
+          "url": "https://github.com/rnajena/EpiDope/blob/820e4bc90e533d6ab656f33375aa34eb81ccca8b/epidope/cli.py"
+        },
+        "epidope/epidope2.py": {
+          "sha256": "110d7685458e9d0ebe70bcf7d074d1744de2c4775cef81732068945a571f6713",
+          "url": "https://github.com/rnajena/EpiDope/blob/820e4bc90e533d6ab656f33375aa34eb81ccca8b/epidope/epidope2.py"
+        }
+      },
+      "model_hashes": {},
+      "image_digest": null
+    },
+    "sema": {
+      "repository": "AIRI-Institute/SEMAi",
+      "revision": "a153165133062ec17740f12c67ad172b06693a81",
+      "files": {
+        "README.md": {
+          "sha256": "aa82c63af6f171702c4556ebb8b4b52aa1893031ac7d4fb5e2cc9d8021f4e2ef",
+          "url": "https://github.com/AIRI-Institute/SEMAi/blob/a153165133062ec17740f12c67ad172b06693a81/README.md"
+        },
+        "setup.sh": {
+          "sha256": "094cd71a36aa1920054f3bf9cb09842a34f2762b7d789a8dfa43d4e422c5f16b",
+          "url": "https://github.com/AIRI-Institute/SEMAi/blob/a153165133062ec17740f12c67ad172b06693a81/setup.sh"
+        },
+        "epitopes_prediction/README.md": {
+          "sha256": "ef4cddf07b465f9fe35f22b84d1b42e1bb877d033de30dc78fc10864cbc55e05",
+          "url": "https://github.com/AIRI-Institute/SEMAi/blob/a153165133062ec17740f12c67ad172b06693a81/epitopes_prediction/README.md"
+        }
+      },
+      "model_hashes": {},
+      "image_digest": null
+    },
+    "discotope3": {
+      "repository": "Magnushhoie/DiscoTope-3.0",
+      "revision": "35d9f2e55f97eaba2a7acefbc394db58fb9670bc",
+      "files": {
+        "README.md": {
+          "sha256": "20b871c792f43b60ab0eb2500e03838ebad81af982e54a972da91a93ec963f9d",
+          "url": "https://github.com/Magnushhoie/DiscoTope-3.0/blob/35d9f2e55f97eaba2a7acefbc394db58fb9670bc/README.md"
+        },
+        "LICENSE": {
+          "sha256": "176fdd712458a69435102791f06cf14bc66f86089351415c9df9c3c263798631",
+          "url": "https://github.com/Magnushhoie/DiscoTope-3.0/blob/35d9f2e55f97eaba2a7acefbc394db58fb9670bc/LICENSE"
+        },
+        "requirements.txt": {
+          "sha256": "574f4331c3e0cdf31bf5ec595b53ef442839030e51f4408d9dbbd2f9760b0b9a",
+          "url": "https://github.com/Magnushhoie/DiscoTope-3.0/blob/35d9f2e55f97eaba2a7acefbc394db58fb9670bc/requirements.txt"
+        },
+        "discotope3/main.py": {
+          "sha256": "aedbaca941716b70c3112a9246d7d240c7150f59f923933a279d2d8a02b65902",
+          "url": "https://github.com/Magnushhoie/DiscoTope-3.0/blob/35d9f2e55f97eaba2a7acefbc394db58fb9670bc/discotope3/main.py"
+        }
+      },
+      "model_hashes": {},
+      "image_digest": null
+    },
+    "scannet": {
+      "repository": "jertubiana/ScanNet",
+      "revision": "a61623cd98d243c2ff4cd03fc3619d2d22ec50e7",
+      "files": {
+        "README.md": {
+          "sha256": "354ef287d5655bc64e004d6c4cc814c4251f66a5a6622cf0c08f6600c674f1fc",
+          "url": "https://github.com/jertubiana/ScanNet/blob/a61623cd98d243c2ff4cd03fc3619d2d22ec50e7/README.md"
+        },
+        "LICENSE": {
+          "sha256": "50e6751797c50dedd75ef1b8a0d9e42f5f8472e9fbce91f34718e9f97b0c780a",
+          "url": "https://github.com/jertubiana/ScanNet/blob/a61623cd98d243c2ff4cd03fc3619d2d22ec50e7/LICENSE"
+        },
+        "predict_bindingsites.py": {
+          "sha256": "a58ad64f850e1737f61bfce61d755323905a2d4fa0897dcf5a43d5a74687ddd8",
+          "url": "https://github.com/jertubiana/ScanNet/blob/a61623cd98d243c2ff4cd03fc3619d2d22ec50e7/predict_bindingsites.py"
+        },
+        "requirements.txt": {
+          "sha256": "7362632ce3b442b80dcd746bb68f2280f2bc5cacc9b6745737f726b3cfd2ab6d",
+          "url": "https://github.com/jertubiana/ScanNet/blob/a61623cd98d243c2ff4cd03fc3619d2d22ec50e7/requirements.txt"
+        }
+      },
+      "model_hashes": {},
+      "image_digest": null
+    },
+    "graphbepi": {
+      "repository": "biomed-AI/GraphBepi",
+      "revision": "a790e4d3fc1ebc1647423e3fa77a2d64fd23679d",
+      "files": {
+        "README.md": {
+          "sha256": "1d98825e7535299774943cd0d5a549c1b96c61925aea6603fc9fab99f11bb4d5",
+          "url": "https://github.com/biomed-AI/GraphBepi/blob/a790e4d3fc1ebc1647423e3fa77a2d64fd23679d/README.md"
+        },
+        "test.py": {
+          "sha256": "738447843b4098e687e1d8ad62d2dab0cee91378bfc7753c281002d00b3a1e94",
+          "url": "https://github.com/biomed-AI/GraphBepi/blob/a790e4d3fc1ebc1647423e3fa77a2d64fd23679d/test.py"
+        }
+      },
+      "model_hashes": {},
+      "image_digest": null
+    }
+  },
+  "registry_canonical_json_sha256": "c19ac16dc8859bb997dade58588003b32de34bd0a00cd3303e04b47c3d1c8b6b",
+  "registry_hash_encoding": "UTF-8 json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=True); no trailing newline"
+}

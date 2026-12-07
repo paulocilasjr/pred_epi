@@ -1,0 +1,20 @@
+{
+  "scope": "Local academic noncommercial qualification only; no image or asset redistribution authorized",
+  "licenses": {
+    "code": {
+      "approved": true,
+      "reference": "https://github.com/UberClifford/BepiPred-3.0/blob/98bedf2471e04766c981585180c20da7961c6804/README.md",
+      "notes": "Root academic noncommercial code/data grant applies to the requested target. Nested BP3 wheel MIT notice does not override root conditions. All notices retained."
+    },
+    "weights": {
+      "approved": true,
+      "reference": "https://huggingface.co/facebook/esm2_t33_650M_UR50D/raw/main/README.md",
+      "notes": "Official facebook ESM2 model card explicitly declares MIT. Original ESM2 and associated regression bytes acquired from official fair-esm endpoints; BP3 fold weights covered by root code/data noncommercial scope. Hashes recorded separately."
+    },
+    "dependencies": {
+      "approved": true,
+      "reference": "vendor/bepipred3/wheels/license-review.json; vendor/bepipred3/contract-wheels/license-review.json",
+      "notes": "Exact wheels and embedded notices inspected for local execution: BSD/MIT/Apache/PSF grants, plus retained PyTorch, NumPy and setuptools bundled notices including GPL/LGPL and GCC runtime exception. Internal execution only; distribution obligations have NOT been cleared. No packages relabeled as uniformly MIT."
+    }
+  }
+}

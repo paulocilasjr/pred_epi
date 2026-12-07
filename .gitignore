@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Private model assets, protein inputs, local credentials and generated UI output
+/vendor/
+/weights/
+/models/
+/jobs/
+/data/
+/secrets/
+/backups/
+node_modules/
+playwright-report/
+test-results/
+.env.*
+!.env.example
+*.pem
+*.key
