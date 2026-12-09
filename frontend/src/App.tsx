@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { UploadPicker } from './components/UploadPicker';
 import { ResultsPanel } from './components/ResultsPanel';
+import { ImportResults } from './components/ImportResults';
 import { blocked, compatibility, download, reportRows, request, TERMINAL, type Job, type JobRequest, type Tool, type Upload } from './api';
 import type { ResultsState } from './view-models';
 
 export function App() {
+  const [workflow, setWorkflow] = useState<'imports' | 'local'>('imports');
   const [tokenInput, setTokenInput] = useState('');
   const [token, setToken] = useState('');
   const [tools, setTools] = useState<Tool[]>([]);
@@ -96,7 +98,7 @@ export function App() {
     : running ? 'A job is running. Wait for it to finish, or cancel it and wait for cancellation before uploading another file.'
     : busy ? 'Wait for the current request to finish before choosing or dropping another file.' : undefined;
   return <main>
-    <header><p className="eyebrow">Local-first protein analysis</p><h1>B-cell epitope candidates</h1><p>Computational predictions, not experimental validation. Scores and method agreement are not calibrated confidence.</p></header>
+    <header><h1>B-cell epitope candidates</h1><p>Compare final outputs from the tools you used. Files should use the same target identifiers and numbering for matching candidates.</p></header>
     <section aria-label="Authentication"><h2>Local account</h2>
       <p>Enter your administrator-provided bearer token. It stays in memory, not browser storage. Reloading clears it.</p>
       <label>Access token<input type="password" autoComplete="off" value={tokenInput} onChange={event => setTokenInput(event.target.value)} /></label>
@@ -105,6 +107,14 @@ export function App() {
     </section>
     {error && <p role="alert">{error}</p>}
     {busy && <p role="status">Working with the local API...</p>}
+    <nav aria-label="Analysis workflow" className="view-switch">
+      <button aria-pressed={workflow === 'imports'} onClick={() => setWorkflow('imports')}>Compare existing outputs</button>
+      <button aria-pressed={workflow === 'local'} onClick={() => setWorkflow('local')}>Local prediction jobs</button>
+    </nav>
+    <div hidden={workflow !== 'imports'}>
+      <ImportResults key={accountRevision} token={token} />
+    </div>
+    <div hidden={workflow !== 'local'}>
     <UploadPicker key={accountRevision} onFileSelected={file => void selectFile(file)} disabled={!token || busy || running}
       disabledReason={uploadDisabledReason} uploadStatus={uploadStatus} uploadError={uploadError} />
     {upload && <section aria-label="Validated preview"><h2>{upload.input_type} preview</h2><p>SHA-256: <code>{upload.sha256}</code></p>
@@ -145,5 +155,6 @@ export function App() {
     </section>}
     <ResultsPanel key={job?.job_id || 'none'} state={results} />
     {overlaps.length > 0 && job && <details><summary>Discontinuous pairwise intersection / Jaccard (separate evidence)</summary><pre>{JSON.stringify(overlaps, null, 2)}</pre></details>}
+    </div>
   </main>;
 }

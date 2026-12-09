@@ -44,6 +44,7 @@ def page():
 def test_real_multi_fasta_preview_blocked_tools_and_responsive_layout(page):
     from playwright.sync_api import expect
     expect.set_options(timeout=30000)
+    page.get_by_role("button", name="Local prediction jobs").click()
     page.get_by_label("Choose a FASTA or PDB file", exact=True).set_input_files({
         "name": "synthetic-multi.fasta", "mimeType": "text/plain",
         "buffer": b">synthetic-first\nACDEFGHIK\n>synthetic-second\nLMNPQRSTV\n",
@@ -61,6 +62,29 @@ def test_real_multi_fasta_preview_blocked_tools_and_responsive_layout(page):
     expect(page.get_by_label("Choose a FASTA or PDB file", exact=True)).to_be_disabled()
 
 
+def test_compare_two_uploaded_output_files_and_download(page):
+    from playwright.sync_api import expect
+    expect(page.get_by_role("button", name="Compare existing outputs")).to_have_attribute("aria-pressed", "true")
+    page.get_by_role("checkbox", name="EpiDope", exact=True).check()
+    page.get_by_role("checkbox", name="ABCpred", exact=True).check()
+    native = b"#Gene_ID\tstart\tend\tsequence\tscore\nsample\t1\t9\tACDEFGHIK\t0.9\n"
+    mapped = b"target,start,end,sequence,called,score\nsample,1,9,ACDEFGHIK,true,3.2\n"
+    for tool, data in (("EpiDope", native), ("ABCpred", mapped)):
+        page.get_by_label(tool + " output file", exact=True).set_input_files({
+            "name": tool + ".csv", "mimeType": "text/csv", "buffer": data})
+    page.get_by_role("button", name="Compare uploaded outputs").click()
+    table = page.get_by_role("table", name="Imported candidates")
+    expect(table).to_contain_text("ACDEFGHIK")
+    expect(table).to_contain_text("2 reporting tools")
+    with page.expect_download() as event:
+        page.get_by_role("button", name="Download full report (JSON)").click()
+    report = json.loads(Path(event.value.path()).read_text(encoding="utf-8"))
+    assert len(report["candidates"]) == 1
+    assert report["candidates"][0]["methods"] == ["abcpred", "epidope"]
+    assert {obs["score"] for obs in report["observations"]} == {0.9, 3.2}
+    assert len(report["files"]) == 2
+
+
 def synthetic_pdb():
     lines = []
     for serial, chain, offset in ((1, "A", 0.0), (2, "B", 10.0)):
@@ -72,6 +96,7 @@ def synthetic_pdb():
 def test_real_multichain_pdb_requires_explicit_chain_selection(page):
     from playwright.sync_api import expect
     expect.set_options(timeout=30000)
+    page.get_by_role("button", name="Local prediction jobs").click()
     with page.expect_response(lambda response: response.url.endswith("/api/v1/uploads")) as uploaded:
         page.get_by_label("Choose a FASTA or PDB file", exact=True).set_input_files({
             "name": "synthetic-chains.pdb", "mimeType": "text/plain", "buffer": synthetic_pdb(),
@@ -91,6 +116,7 @@ def test_real_multichain_pdb_requires_explicit_chain_selection(page):
 
 def test_duplicate_fasta_headers_rejected_by_real_api(page):
     from playwright.sync_api import expect
+    page.get_by_role("button", name="Local prediction jobs").click()
     page.get_by_label("Choose a FASTA or PDB file", exact=True).set_input_files({
         "name": "duplicate.fa", "mimeType": "text/plain", "buffer": b">same\nACDE\n>same\nFGHI\n",
     })

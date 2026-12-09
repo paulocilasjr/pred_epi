@@ -1,8 +1,6 @@
-# Local epitope prediction platform
+# Compare epitope tool outputs
 
-React/TypeScript UI, authenticated FastAPI API, immutable input coordinates, deterministic consensus, PostgreSQL migrations and Redis outbox orchestration for local B-cell epitope evidence.
-
-**This is not yet an operational prediction suite.** The registry currently has no verified enabled predictor. Upload/preview and platform logic are usable; submission is disabled rather than generating substitute predictions. See [tool status](docs/tool-status.md), [architecture](docs/architecture.md), and [coordinate contract](docs/coordinate-contract.md). Synthetic tests verify software logic, not predictor accuracy or readiness.
+Upload final results from the tools you used and compare their reported candidates in one table. Each result retains its tool, file hash, source row, scores and coordinate system. Imports work independently of predictor installation and readiness. The separate local prediction workflow currently has zero qualified predictors.
 
 ## Start the platform
 
@@ -11,7 +9,6 @@ Prerequisites: Linux containers, Docker Compose, Python 3.11, and optional GNU M
 ```sh
 python scripts/configure.py
 make doctor
-make bootstrap
 make build
 make up
 ```
@@ -20,22 +17,34 @@ make up
 
 Open **http://127.0.0.1:8080**. Only this loopback port is exposed; the API is behind the proxy. `GET /health/ready` checks DB/broker/registry and reports the ready-tool count separately. Do not publish this HTTP port or use it as a multi-user public deployment without TLS, identity lifecycle and an independent security review.
 
-PowerShell without Make:
+On PowerShell, start the same services without Make.
 
 ```powershell
+python scripts/configure.py
 python scripts/doctor.py
-python scripts/bootstrap.py
 python scripts/deploy.py build
 python scripts/deploy.py up
-python scripts/status.py
-python scripts/smoke.py
-python scripts/deploy.py test
-python scripts/deploy.py down
 ```
 
 The bootstrap and smoke tools report actual blockers. A blocked smoke is not a pass. `deploy.py build/up` refuses any enabled tool until an audited queue consumer and per-attempt filesystem isolation bridge are installed. Do not bypass that guard by manually changing registry statuses.
 
-## Workflow
+## Compare existing outputs
+
+Connect with a local token, select **Compare existing outputs**, and tick the tools that produced your files. Attach one result file per selected tool and optionally enter each tool version. Select **Compare uploaded outputs** to see the distinct candidates, reporting methods and source evidence. Expand the observations to inspect negative calls and score-only rows. **Download full report (JSON)** includes the complete comparison and file provenance. Imports are processed within the request and discarded after the response.
+
+| Tool | Native file |
+| --- | --- |
+| EpiDope | Tab-separated `predicted_epitopes.csv` with reported intervals and scores |
+| BepiPred 3 | `raw_output.csv` with both scores and row positions within each accession |
+| DiscoTope 3 | Per-structure score CSV with the native call when present and tool-relative coordinates |
+| GraphBepi | Final CSV containing the residue, score and native call. Enter a target identifier for the chain file. |
+| ScanNet | Final CSV containing the model, chain, residue index, sequence and probability. Enter the target identifier. |
+
+For other tabular outputs, or an alternate layout from one of these tools, use CSV or TSV and map the source headers. Supply a target identifier and either a start position or an explicit same-chain residue set. End positions are inclusive. A missing call stays unspecified unless you confirm that every row in the file represents a reported candidate. For author numbering, supply the chain, model and coordinate basis, including insertion codes where applicable. Discontinuous sets list individual members, for example `2;7;15` or `12^A;17;23`.
+
+Use matching target identifiers and coordinate systems across files. For example, an EpiDope reported interval and a mapped candidate interval can agree when their target and exact span match. A score-only residue table contributes observations. The list shows agreement among distinct reporting tools and preserves each original score scale. The import limit is 10 MiB, 10,000 data rows and 20,000 explicit set members across the selected files.
+
+## Local prediction jobs
 
 Connect with a local token, upload one `.fa`, `.faa`, `.fasta`, or `.pdb`, then review the server-validated preview. PDB requires explicit antigen-chain selection and declared provenance; no chain is silently assumed to be antigen. Sequence methods can use the mapped chain sequence. The UI conservatively disables structure methods while origin is unknown. Compatible ready core methods default on; optional methods default off. Unavailable tools show actual registry blockers.
 

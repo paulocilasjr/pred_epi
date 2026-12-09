@@ -8,6 +8,7 @@ const tool = { id: 'verified-test', display_name: 'Synthetic test method', famil
 const target = { target_id: 't1', original_record_id: 'record', sequence: 'ACDE', model_id: null, chain_id: null, coordinate_basis: 'fasta', residue_map: [] };
 const response = (value: unknown) => Promise.resolve(new Response(JSON.stringify(value), { status: 200, headers: { 'Content-Type': 'application/json' } }));
 async function connect() {
+  await userEvent.click(screen.getByRole('button', { name: 'Local prediction jobs' }));
   await userEvent.type(screen.getByLabelText('Access token'), 'test-token-not-a-production-credential');
   await userEvent.click(screen.getByRole('button', { name: 'Connect' }));
   await screen.findByText('Synthetic test method (core; predictor)');
@@ -15,6 +16,8 @@ async function connect() {
 it('requires authentication and fails closed without a ready predictor', async () => {
   const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(() => response({ tools: [{ ...tool, enabled: false, status: 'needs_artifact' }] }));
   render(<App />);
+  expect(screen.getByRole('button', { name: 'Compare existing outputs' })).toHaveAttribute('aria-pressed', 'true');
+  await userEvent.click(screen.getByRole('button', { name: 'Local prediction jobs' }));
   expect(screen.getByRole('button', { name: 'Run local predictions' })).toBeDisabled();
   expect(screen.getByLabelText('Choose a FASTA or PDB file')).toBeDisabled();
   expect(screen.getByLabelText('Choose a FASTA or PDB file')).toHaveAccessibleDescription(/click Connect/);

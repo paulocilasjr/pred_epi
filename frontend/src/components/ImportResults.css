@@ -1,0 +1,12 @@
+.import-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: .45rem .8rem;
+  padding: .8rem;
+  border: 1px solid #ccd9e0;
+  min-width: 0;
+}
+.import-tools label { overflow-wrap: anywhere; }
+.import-table table { table-layout: auto; }
+.import-table th:first-child { width: auto; }
+.import-table nav { display: flex; align-items: center; gap: .5rem; }

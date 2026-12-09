@@ -20,6 +20,7 @@ from ..jobs.service import JOB_TERMINAL, cancel_job, create_job
 from ..normalization import MAX_UPLOAD_BYTES, UploadValidationError, parse_upload
 from ..registry import load_registry
 from ..schemas import RawFile, Target, ToolResult
+from .result_imports import import_router
 
 
 class JobRequest(BaseModel):
@@ -47,6 +48,8 @@ def create_app(settings: Settings) -> FastAPI:
             if secrets.compare_digest(token, expected):
                 return owner
         raise HTTPException(401, "Invalid credentials")
+
+    app.include_router(import_router(settings, identity))
 
     def owned_job(session, job_id, owner, lock=False):
         statement = select(Job).where(Job.id == job_id, Job.owner_id == owner)
