@@ -38,7 +38,7 @@ EpiDope native regions use >=0.818 with a minimum length of nine, while residue 
 
 ## Acquisition decisions
 
-The user explicitly chose to keep IEDB blocked on 2026-12-07. No IEDB agreement was accepted or gated package downloaded. [iedb-acquisition.md](iedb-acquisition.md) records four official distributions and published checksum metadata. [legacy-acquisition.md](legacy-acquisition.md) records historical package leads and outstanding rights/registration gates. Registry coverage is not runnable adapter coverage.
+The user explicitly chose to keep IEDB blocked on 2026-12-07 and removed that block on 2026-12-10; acquisition is now gated on license review rather than operator policy. No IEDB agreement was accepted or gated package downloaded. [iedb-acquisition.md](iedb-acquisition.md) records four official distributions and published checksum metadata. [legacy-acquisition.md](legacy-acquisition.md) records historical package leads and outstanding rights/registration gates. Registry coverage is not runnable adapter coverage.
 
 ## Host and evidence limits
 

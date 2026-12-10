@@ -2,11 +2,17 @@
 
 Checked 2026-12-07. **Public package locations are resolved; acquisition still requires human license review/authorization.** No archive/JAR was downloaded, no license was accepted, no prediction endpoint was called, and no method became ready. Only this document and `locks/iedb-acquisition.json` were changed. The lock records 21 successful public metadata GETs and response-body SHA-256 fingerprints; these fingerprints are not predictor/model hashes.
 
-**Operator decision, 2026-12-07:** the user explicitly selected **Keep IEDB
-blocked** while independent platform implementation continues. Do not download
-or accept terms for these distributions without a subsequent authorized change
-to that decision. The release metadata below is guidance, not acquisition
-authorization.
+**Operator decision, 2026-12-10:** the user removed the **Keep IEDB blocked**
+decision recorded on 2026-12-07. Operator policy no longer bars acquisition of
+these distributions.
+
+Removing that block is not license acceptance and not acquisition authorization.
+The NG UI states that downloading implies agreement to all applicable licenses,
+so its "Agree and Download" route commits the downloading institution. A human
+must still review the linked terms, establish which additional DTU/NetMHC
+conditions apply to these exact versions, and authorize the fetch explicitly. No
+agreement has been accepted and no archive downloaded on the user's behalf. The
+release metadata below remains guidance, not acquisition authorization.
 
 ## What the NG application actually says
 

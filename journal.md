@@ -54,8 +54,9 @@ User constraints that remain in force:
 - Preserve raw outputs, configuration, hashes, failures and evaluation masks.
 - No Docker socket in API/workers, no user-controlled executable/image/path, and
   no runtime model downloads in response to uploads.
-- **The user explicitly selected "Keep IEDB blocked".** Later requests to install
-  freely available packages did not expressly revoke that decision.
+- The user selected "Keep IEDB blocked" on 2026-12-07 and **removed that block on
+  2026-12-10**. Operator policy no longer bars IEDB acquisition; license review,
+  authorized artifacts and every readiness gate continue to apply unchanged.
 - The user now requested a repository commit/push and this comprehensive handoff.
   That does not authorize publishing credentials, weights or uploaded data.
 
@@ -173,7 +174,7 @@ documented but not rehearsed.
 | DiscoTope3 | Inspected source, local adapter, Dockerfile and 19 offline parser tests | Runtime/model qualification incomplete; adapter returns residue calls without integrated candidate generation |
 | EpiDope | Inspected source, native-output parser, legacy JSON sidecar, image metadata, 37 parser/source-writer tests | External model terms/assets and runtime parity incomplete; native/residue boundary semantics not integrated with shared validation |
 | BepiPred2 | Registry entry and acquisition guidance | Exact authorized 2.0c archive/rights not supplied |
-| Kolaskar, Emini, Parker, Chou-Fasman, Karplus-Schulz, ElliPro | Official acquisition metadata and registry blockers | User instructed to keep IEDB blocked; no package/license acceptance |
+| Kolaskar, Emini, Parker, Chou-Fasman, Karplus-Schulz, ElliPro | Official acquisition metadata and registry blockers | Operator block removed 2026-12-10; license review and authorized packages outstanding, no package/license acceptance performed |
 | SEMA-1D / SEMA-3D | Source audit, distinct registry modes in one family | Model/runtime integration and documented binary decision policy unverified |
 | ScanNet epitope mode | Source audit and registry blocker | Complete runtime/checkpoint qualification and binary decision policy unverified |
 | GraphBepi | Source/checkpoint-location audit and registry blocker | Intended-use permissions unresolved; runtime unqualified |
@@ -339,7 +340,8 @@ review or authorization. Do not restart the entire audit if a narrower current
 check resolves the relevant question.
 
 1. Recheck repository state, readiness registry, actual local artifacts and
-   operator permissions. Retain the IEDB block unless explicitly changed.
+   operator permissions. The IEDB operator block was removed on 2026-12-10;
+   acquisition still needs license review and explicit per-fetch authorization.
 2. Complete and independently verify the production execution boundary. Generic
    containment tests must cover sibling files, input/model mutation, all network
    routes, timeout/cancellation, lost leases, descendants and supervisor failure.

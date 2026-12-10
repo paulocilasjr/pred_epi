@@ -23,8 +23,9 @@ flags alone. `verification.md` records the final independently executed checks.
    offline, verify identities and outputs, and record immutable evidence.
 3. **Unimplemented/gated methods.** SEMA modes and ScanNet lack verified binary
    decision policies; their full adapters/runtimes are not integrated. BepiPred2
-   and GraphBepi need authorized artifacts or rights. IEDB acquisition is explicitly
-   blocked by the user's decision. Optional historical engines remain unverified.
+   and GraphBepi need authorized artifacts or rights. The operator block on IEDB
+   acquisition was removed on 2026-12-10; those six methods still need license
+   review and authorized packages. Optional historical engines remain unverified.
    The registry includes these methods, but registry coverage is not adapter coverage.
 4. **Real scientific E2E.** Successful FASTA/PDB jobs, result-table/export browser
    checks with real predictors, and controlled real-worker partial failure remain

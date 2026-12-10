@@ -5,7 +5,7 @@ do not replace the unfinished engineering gates in `release-gates.md`.
 
 | Item | Operator action | Current policy |
 | --- | --- | --- |
-| IEDB sequence and ElliPro | None unless you change the explicit decision to keep IEDB blocked. Review applicable licenses before authorizing downloads. | Keep blocked, as requested on 2026-12-07 |
+| IEDB sequence and ElliPro | Review the Non-Profit OSL 3.0 and DTU/NetMHC terms for the exact versions you intend to use, then either supply lawfully acquired packages or give explicit acquisition authorization. | Operator block removed 2026-12-10; license review and authorized artifacts still required |
 | BepiPred 2.0c | Obtain the exact authorized DTU archive and confirm private deployment and benchmarking rights. Supply it locally with its checksum. | No guessed command or replacement version |
 | GraphBepi | Obtain clear code/checkpoint permissions for the intended use from the authors. | Public source visibility is not sufficient permission |
 | SEMA and ScanNet decision rules | Approve a documented, scientifically justified binary candidate policy after reviewing the pinned model's score meaning. | No generic 0.5 threshold or visualization cutoff |
