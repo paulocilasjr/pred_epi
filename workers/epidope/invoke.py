@@ -87,12 +87,17 @@ def run(attempt=Path("/attempt")):
     expected_fasta = "".join(">{}\n{}\n".format(alias, sequence) for alias, sequence in sequences.items())
     if (attempt / "input.fasta").read_text(encoding="ascii") != expected_fasta:
         raise ValueError("EpiDope FASTA does not match immutable coordinate map")
+    chosen = {}
+    if (attempt / "parameters.json").is_file():
+        chosen = json.loads((attempt / "parameters.json").read_text(encoding="utf-8"))
+    threshold = chosen.get("threshold", THRESHOLD)
+    operator = chosen.get("residue_operator", ">")
     raw = attempt / "raw"
     raw.mkdir(exist_ok=False)
     command = ["epidope", "-i", str(attempt / "input.fasta"), "-o", str(raw),
-               "-t", str(THRESHOLD), "-p", "1"]
+               "-t", str(threshold), "-p", "1"]
     subprocess.run(command, check=True, cwd=str(attempt))
-    output = read_outputs(raw, sequences)
+    output = read_outputs(raw, sequences, threshold, operator)
     output["dependency_versions"] = versions
     output["command"] = command
     output["source_revision"] = REVISION

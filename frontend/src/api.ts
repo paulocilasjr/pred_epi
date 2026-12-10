@@ -4,7 +4,7 @@ export interface Tool {
   id: string; display_name: string; family: string; profile: string; category: string;
   enabled: boolean; status: string; input_types: string[];
   default_parameters: Record<string, string | number | boolean>;
-  parameter_definitions?: Record<string, { type: string; enum?: (string | number | boolean)[]; minimum?: number; maximum?: number }>;
+  parameter_definitions?: Record<string, { type: string; enum?: (string | number | boolean)[]; minimum?: number; maximum?: number; required?: boolean; description?: string }>;
   limits?: { max_residues?: number | null }; limitations: string[];
   blockers?: { detail: string; remediation: string }[];
 }

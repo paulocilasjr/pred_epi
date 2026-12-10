@@ -57,6 +57,18 @@
           ],
           "default": null,
           "title": "Native Score"
+        },
+        "native_boundary_score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Native Boundary Score"
         }
       },
       "required": [

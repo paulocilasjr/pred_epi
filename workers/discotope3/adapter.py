@@ -40,18 +40,46 @@ def validate_input(target, tool_input, structure_origin: str) -> None:
         raise ValueError("Normalized PDB differs from immutable target coordinates")
 
 
+def _checked_threshold(threshold) -> float:
+    if isinstance(threshold, bool) or not isinstance(threshold, (int, float)) or not math.isfinite(threshold):
+        raise ValueError("DiscoTope threshold must be a finite number")
+    return float(threshold)
+
+
 def upstream_command(source: Path, pdb_path: Path, output: Path, models: Path,
-                     structure_origin: str, *, python: str = sys.executable) -> list[str]:
+                     structure_origin: str, *, python: str = sys.executable,
+                     threshold: float = THRESHOLD) -> list[str]:
     if structure_origin not in {"solved", "alphafold"}:
         raise ValueError("Declare structure origin explicitly: solved or alphafold")
     return [python, str(source / "discotope3" / "main.py"),
             "--pdb_or_zip_file", str(pdb_path), "--struc_type", structure_origin,
             "--out_dir", str(output), "--models_dir", str(models),
-            "--cpu_only", "--calibrated_score_epi_threshold", "0.90"]
+            "--cpu_only", "--calibrated_score_epi_threshold", repr(_checked_threshold(threshold))]
+
+
+def positive_runs(residue_calls: list[dict]) -> list[list[int]]:
+    """Maximal runs of adjacent observed positive residues within one resolved segment."""
+    runs: list[list[int]] = []
+    current: list[dict] = []
+    for call in residue_calls:
+        extends = (current and call["canonical_pos"] == current[-1]["canonical_pos"] + 1
+                   and call["segment_id"] == current[-1]["segment_id"])
+        if call["positive"] is True and call["evaluated"]:
+            if current and not extends:
+                runs.append([item["canonical_pos"] for item in current])
+                current = []
+            current.append(call)
+        elif current:
+            runs.append([item["canonical_pos"] for item in current])
+            current = []
+    if current:
+        runs.append([item["canonical_pos"] for item in current])
+    return runs
 
 
 def normalize(path: Path, target, tool_input, structure_origin: str,
-              *, expected_pdb: str) -> dict:
+              *, expected_pdb: str, threshold: float = THRESHOLD,
+              candidate_policy: str = "residue_calls_only", raw_ref: str | None = None) -> dict:
     """Return TargetResult-compatible evidence; do not invent structural clusters.
 
     Upstream thresholds before formatting calibrated scores to five decimals.
@@ -60,6 +88,12 @@ def normalize(path: Path, target, tool_input, structure_origin: str,
     absent observed rows are an error, not successful partial output.
     """
     validate_input(target, tool_input, structure_origin)
+    threshold = _checked_threshold(threshold)
+    if candidate_policy not in {"residue_calls_only", "contiguous_positive_runs"}:
+        raise ValueError("Unknown DiscoTope candidate policy")
+    if candidate_policy != "residue_calls_only" and not raw_ref:
+        raise ValueError("Derived candidates require a raw prediction reference")
+    config_id = "discotope3-calibrated-ge-{:g}".format(threshold)
     calls = {}
     with path.open(newline="", encoding="utf-8") as stream:
         reader = csv.DictReader(stream)
@@ -86,8 +120,8 @@ def normalize(path: Path, target, tool_input, structure_origin: str,
             if row["epitope"] not in {"True", "False"}:
                 raise ValueError("Invalid upstream epitope decision")
             positive = row["epitope"] == "True"
-            if ((positive and calibrated < THRESHOLD - 0.0000051)
-                    or (not positive and calibrated > THRESHOLD + 0.0000051)):
+            if ((positive and calibrated < threshold - 0.0000051)
+                    or (not positive and calibrated > threshold + 0.0000051)):
                 raise ValueError("Upstream decision contradicts calibrated threshold")
             calls[position] = (calibrated, positive)
     if len(calls) != len(tool_input.translation):
@@ -99,8 +133,17 @@ def normalize(path: Path, target, tool_input, structure_origin: str,
         residue_calls.append({"method_id": "discotope3", "method_version": REVISION,
             "target_id": target.target_id, "canonical_pos": residue.canonical_pos,
             "raw_score": score, "positive": positive, "evaluated": residue.observed,
-            "score_type": "calibrated_score", "threshold_config_id": THRESHOLD_ID})
+            "score_type": "calibrated_score", "threshold_config_id": config_id,
+            "segment_id": residue.segment_id})
+    candidates = []
+    warnings = ["DiscoTope returns residue calls, not native discontinuous clusters; no clusters inferred.",
+                "Native epitope flags preserve the unrounded calibrated >={:g} decision.".format(threshold)]
+    if candidate_policy == "contiguous_positive_runs":
+        candidates = [{"method_id": "discotope3", "target_id": target.target_id, "kind": "linear",
+                       "canonical_residue_ids": run, "source": "derived_positive_run",
+                       "raw_prediction_ref": raw_ref} for run in positive_runs(residue_calls)]
+        warnings.append("Candidates are user-selected derived runs of adjacent positive residues, not DiscoTope clusters.")
+    for call in residue_calls:
+        call.pop("segment_id")
     return {"target_id": target.target_id, "status": "succeeded",
-            "residue_calls": residue_calls, "candidates": [],
-            "warnings": ["DiscoTope returns residue calls, not native discontinuous clusters; no clusters inferred.",
-                         "Native epitope flags preserve the unrounded calibrated >=0.90 decision."]}
+            "residue_calls": residue_calls, "candidates": candidates, "warnings": warnings}

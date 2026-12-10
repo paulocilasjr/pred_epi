@@ -26,7 +26,7 @@ python scripts/deploy.py build
 python scripts/deploy.py up
 ```
 
-The bootstrap and smoke tools report actual blockers. A blocked smoke is not a pass. `deploy.py build/up` refuses any enabled tool until an audited queue consumer and per-attempt filesystem isolation bridge are installed. Do not bypass that guard by manually changing registry statuses.
+The bootstrap and smoke tools report actual blockers. A blocked smoke is not a pass. `deploy.py build/up` refuses any enabled tool that lacks validated smoke evidence, an approved license, or a sandboxed worker service. Do not bypass that guard by manually changing registry statuses; use `scripts/promote.py`.
 
 ## Compare existing outputs
 
@@ -49,6 +49,14 @@ Use matching target identifiers and coordinate systems across files. For example
 Connect with a local token, upload one `.fa`, `.faa`, `.fasta`, or `.pdb`, then review the server-validated preview. PDB requires explicit antigen-chain selection and declared provenance; no chain is silently assumed to be antigen. Sequence methods can use the mapped chain sequence. The UI conservatively disables structure methods while origin is unknown. Compatible ready core methods default on; optional methods default off. Unavailable tools show actual registry blockers.
 
 Jobs poll every three seconds. Cancellation, rerunning the same request, per-target failure reasons and registry hashes remain visible. Exact candidate matches are the default; shared residue coverage is a separate derived-overlap view. Both primary tables contain exactly **Epitope Candidate** and **Software Matching the Candidate**. Support is not probability. A successful empty result is distinct from zero successful predictors. Detailed JSON and residue TSV preserve provenance; CSV/TSV downloads export the whole selected view, not browser display filters.
+
+## Choosing decisions per experiment
+
+Scientific decisions the tools leave open are **fields you set per job**, not hard-coded values. Expand a method in the UI to see its parameters; they are validated, passed to the tool and stored in each result's `parameter_snapshot`. Where a source publishes a rule the field is pre-filled (BepiPred 3 `threshold` 0.1512, EpiDope `threshold` 0.818 and `residue_operator`, DiscoTope 3 `calibrated_score_epi_threshold` 0.90 and `candidate_policy`, GraphBepi 0.1763). Where none exists (SEMA-1D/3D, ScanNet, BepiPred 2, the IEDB scales, ABCpred) the field is **required** and the job is rejected until you choose a value.
+
+## Enabling a predictor on your server
+
+No predictor is enabled by default. Each is a separate sandboxed worker service (`compose.predictors.yaml`); only BepiPred 3 has one so far. Verify the sandbox on the server first: `docker compose -f compose.yaml -f compose.predictors.yaml run --rm worker-bepipred3 python -m app.jobs.sandbox selftest`. Then run `scripts/smoke.py` and promote with `scripts/promote.py` (requires passing evidence and your explicit license approval). `deploy.py` refuses enabled tools that lack evidence or a worker service. Open work and how to fix it: [issues_to_fix.md](issues_to_fix.md).
 
 ## Verification and commands
 

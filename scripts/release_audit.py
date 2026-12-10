@@ -180,7 +180,8 @@ def check_registry(registry: Any, evidence_by_method: dict[str, dict]) -> list[s
         for field in ("revision", "image_digest", "model_hashes"):
             if tool.get(field) != evidence.get(field):
                 errors.append(f"{identifier}: {field} differs from smoke evidence")
-        if not tool.get("threshold_rule") or not tool.get("license_reference"):
+        user_selected = tool.get("threshold_policy") == "user_selected" and bool(tool.get("parameter_definitions"))
+        if not (tool.get("threshold_rule") or user_selected) or not tool.get("license_reference"):
             errors.append(f"{identifier}: missing threshold or license provenance")
         if not tool.get("last_smoke_test"):
             errors.append(f"{identifier}: missing last_smoke_test")

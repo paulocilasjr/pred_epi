@@ -208,3 +208,37 @@ def test_against_pinned_upstream_output_writer(tmp_path, scores):
     parsed = read_outputs(tmp_path, {"target_0": "A" * len(scores)})
     assert [(entry["start"], entry["end"]) for entry in parsed["targets"]["target_0"]["native_intervals"]] == [
         (entry[0], entry[1]) for entry in upstream["target_0"]]
+
+
+def _wrap(candidates, calls, length):
+    from app.schemas import ToolResult, validate_tool_result
+    result = ToolResult.model_validate_json(json.dumps({
+        "job_id": "j1", "method_id": "epidope", "status": "succeeded", "parameter_snapshot": {},
+        "elapsed_seconds": 0, "image_digest": None, "model_versions": {},
+        "raw_files": [{"path": "raw/predicted_epitopes.csv", "sha256": "0" * 64, "size_bytes": 1}],
+        "target_results": [{"target_id": "t1", "status": "succeeded", "residue_calls": calls, "candidates": candidates}]}))
+    return validate_tool_result(result, [target("A" * length)], expected_job_id="j1", expected_method_id="epidope")
+
+
+def test_boundary_native_interval_passes_shared_validation_but_off_boundary_does_not(tmp_path):
+    sequences = fixture(tmp_path, [THRESHOLD] * 9, [(1, 9)])
+    result = normalize(tmp_path, [target("A" * 9)], {"target_0": "t1"})[0]
+    assert result["candidates"][0]["native_boundary_score"] == THRESHOLD
+    _wrap(result["candidates"], result["residue_calls"], 9)          # exact-threshold residues are negative
+    tampered = [dict(call, raw_score=0.5) if call["canonical_pos"] == 3 else call for call in result["residue_calls"]]
+    with pytest.raises(ValueError, match="contradicts"):
+        _wrap(result["candidates"], tampered, 9)
+
+
+def test_user_selected_operator_and_threshold(tmp_path):
+    sequences = fixture(tmp_path, [0.7] * 9, [(1, 9)])
+    greater = normalize(tmp_path, [target("A" * 9)], {"target_0": "t1"}, threshold=0.7)[0]
+    assert all(not call["positive"] for call in greater["residue_calls"])
+    equal = normalize(tmp_path, [target("A" * 9)], {"target_0": "t1"}, threshold=0.7, residue_operator=">=")[0]
+    assert all(call["positive"] for call in equal["residue_calls"])
+    assert {call["threshold_config_id"] for call in equal["residue_calls"]} == {"epidope-residue-ge-0.7"}
+    _wrap(equal["candidates"], equal["residue_calls"], 9)
+    with pytest.raises(ValueError, match="operator"):
+        read_outputs(tmp_path, sequences, 0.7, "<")
+    with pytest.raises(ValueError, match="probability"):
+        read_outputs(tmp_path, sequences, 1.5)

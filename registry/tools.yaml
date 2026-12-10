@@ -87,7 +87,17 @@
       "limits": {
         "max_residues": null,
         "max_targets": null
-      }
+      },
+      "parameter_definitions": {
+        "threshold": {
+          "type": "number",
+          "description": "BepiPred 2.0 residue cutoff (>=); choose for your experiment.",
+          "minimum": 0,
+          "maximum": 1,
+          "required": true
+        }
+      },
+      "threshold_policy": "user_selected"
     },
     {
       "id": "bepipred3",
@@ -187,6 +197,28 @@
       "limits": {
         "max_residues": null,
         "max_targets": null
+      },
+      "parameter_definitions": {
+        "prediction_mode": {
+          "type": "string",
+          "enum": [
+            "vt_pred"
+          ],
+          "description": "Only the audited variable-threshold mode is implemented."
+        },
+        "threshold": {
+          "type": "number",
+          "description": "Ensemble probability cutoff (>=). Source default 0.1512; raise for specificity, lower for sensitivity.",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "smooth": {
+          "type": "boolean",
+          "enum": [
+            false
+          ],
+          "description": "Rolling-mean smoothing is not used for the binary decision."
+        }
       }
     },
     {
@@ -254,7 +286,15 @@
       "limits": {
         "max_residues": null,
         "max_targets": null
-      }
+      },
+      "parameter_definitions": {
+        "threshold": {
+          "type": "number",
+          "description": "Scale cutoff (>=). IEDB documents no fixed threshold for this scale; you must choose one.",
+          "required": true
+        }
+      },
+      "threshold_policy": "user_selected"
     },
     {
       "id": "epidope",
@@ -288,7 +328,10 @@
         "FASTA"
       ],
       "output_kind": "native_intervals_and_residue_scores",
-      "default_parameters": {},
+      "default_parameters": {
+        "threshold": 0.818,
+        "residue_operator": ">"
+      },
       "threshold_rule": null,
       "supported_devices": [],
       "resource_class": "unverified",
@@ -328,7 +371,24 @@
       "limits": {
         "max_residues": null,
         "max_targets": null
-      }
+      },
+      "parameter_definitions": {
+        "threshold": {
+          "type": "number",
+          "description": "EpiDope -t cutoff passed to the tool. Source default 0.818.",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "residue_operator": {
+          "type": "string",
+          "enum": [
+            ">",
+            ">="
+          ],
+          "description": "Per-residue call at the cutoff. Source mask uses '>', native regions always use '>=' and length >= 9; choose '>=' to align residue calls with native regions."
+        }
+      },
+      "threshold_policy": "user_selected"
     },
     {
       "id": "sema1d",
@@ -396,7 +456,15 @@
       "limits": {
         "max_residues": null,
         "max_targets": null
-      }
+      },
+      "parameter_definitions": {
+        "threshold": {
+          "type": "number",
+          "description": "SEMA-1D scores are log-scaled expected contacts with no published binary cutoff; you must choose one (score >= threshold).",
+          "required": true
+        }
+      },
+      "threshold_policy": "user_selected"
     },
     {
       "id": "discotope3",
@@ -431,7 +499,8 @@
       ],
       "output_kind": "residue_scores",
       "default_parameters": {
-        "calibrated_score_epi_threshold": 0.9
+        "calibrated_score_epi_threshold": 0.9,
+        "candidate_policy": "residue_calls_only"
       },
       "threshold_rule": {
         "score_field": "calibrated_score",
@@ -481,6 +550,22 @@
       "limits": {
         "max_residues": null,
         "max_targets": null
+      },
+      "parameter_definitions": {
+        "calibrated_score_epi_threshold": {
+          "type": "number",
+          "description": "Calibrated-score cutoff (>=). Source default 0.90; calibrated scores are not probabilities.",
+          "minimum": -10,
+          "maximum": 10
+        },
+        "candidate_policy": {
+          "type": "string",
+          "enum": [
+            "residue_calls_only",
+            "contiguous_positive_runs"
+          ],
+          "description": "residue_calls_only reports calls without candidates. contiguous_positive_runs derives linear candidates from adjacent positive observed residues."
+        }
       }
     },
     {
@@ -625,7 +710,17 @@
       "limits": {
         "max_residues": null,
         "max_targets": null
-      }
+      },
+      "parameter_definitions": {
+        "threshold": {
+          "type": "number",
+          "description": "ScanNet epitope probability cutoff (>=). No published binary rule exists; you must choose one.",
+          "minimum": 0,
+          "maximum": 1,
+          "required": true
+        }
+      },
+      "threshold_policy": "user_selected"
     },
     {
       "id": "sema3d",
@@ -693,7 +788,15 @@
       "limits": {
         "max_residues": null,
         "max_targets": null
-      }
+      },
+      "parameter_definitions": {
+        "threshold": {
+          "type": "number",
+          "description": "SEMA-3D scores are log-scaled expected contacts with no published binary cutoff; you must choose one (score >= threshold).",
+          "required": true
+        }
+      },
+      "threshold_policy": "user_selected"
     },
     {
       "id": "graphbepi",
@@ -779,6 +882,14 @@
       "limits": {
         "max_residues": null,
         "max_targets": null
+      },
+      "parameter_definitions": {
+        "threshold": {
+          "type": "number",
+          "description": "Residue probability cutoff (>). Source default 0.1763.",
+          "minimum": 0,
+          "maximum": 1
+        }
       }
     },
     {
@@ -813,7 +924,9 @@
         "FASTA"
       ],
       "output_kind": "residue_scores",
-      "default_parameters": {},
+      "default_parameters": {
+        "threshold": 1.0
+      },
       "threshold_rule": null,
       "supported_devices": [],
       "resource_class": "unverified",
@@ -847,7 +960,14 @@
       "limits": {
         "max_residues": null,
         "max_targets": null
-      }
+      },
+      "parameter_definitions": {
+        "threshold": {
+          "type": "number",
+          "description": "Emini surface-accessibility cutoff (>). IEDB documents S_n > 1.0 for a hexapeptide."
+        }
+      },
+      "threshold_policy": "user_selected"
     },
     {
       "id": "parker",
@@ -915,7 +1035,15 @@
       "limits": {
         "max_residues": null,
         "max_targets": null
-      }
+      },
+      "parameter_definitions": {
+        "threshold": {
+          "type": "number",
+          "description": "Scale cutoff (>=). IEDB documents no fixed threshold for this scale; you must choose one.",
+          "required": true
+        }
+      },
+      "threshold_policy": "user_selected"
     },
     {
       "id": "chou_fasman",
@@ -983,7 +1111,15 @@
       "limits": {
         "max_residues": null,
         "max_targets": null
-      }
+      },
+      "parameter_definitions": {
+        "threshold": {
+          "type": "number",
+          "description": "Scale cutoff (>=). IEDB documents no fixed threshold for this scale; you must choose one.",
+          "required": true
+        }
+      },
+      "threshold_policy": "user_selected"
     },
     {
       "id": "karplus_schulz",
@@ -1051,7 +1187,15 @@
       "limits": {
         "max_residues": null,
         "max_targets": null
-      }
+      },
+      "parameter_definitions": {
+        "threshold": {
+          "type": "number",
+          "description": "Scale cutoff (>=). IEDB documents no fixed threshold for this scale; you must choose one.",
+          "required": true
+        }
+      },
+      "threshold_policy": "user_selected"
     },
     {
       "id": "abcpred",
@@ -1118,7 +1262,24 @@
       "limits": {
         "max_residues": null,
         "max_targets": null
-      }
+      },
+      "parameter_definitions": {
+        "threshold": {
+          "type": "number",
+          "description": "ABCpred neural-network score cutoff (>=); you must choose one.",
+          "minimum": 0,
+          "maximum": 1,
+          "required": true
+        },
+        "window_length": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 20,
+          "required": true,
+          "description": "Peptide window length (the historical ABCpred models are named neural10..neural20)."
+        }
+      },
+      "threshold_policy": "user_selected"
     },
     {
       "id": "bcepred",

@@ -13,9 +13,15 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
+from app.registry import parameters_for
 from app.schemas import Target, ToolResult, validate_tool_result
 from workers.common import artifacts, atomic_json, sha256, supervise
 from workers.bepipred3.adapter import REVISION, normalize
+
+def attempt_root() -> Path:
+    """Per-attempt directory. Defaults to a container mount; sandboxed launches set it explicitly."""
+    return Path(os.environ.get("PRED_EPI_ATTEMPT_ROOT", "/attempt"))
+
 
 SAFE_ID = re.compile(r"^[A-Za-z0-9_-]{1,100}$")
 REQUEST_KEYS = {"job_id", "attempt_id", "method_id", "targets", "parameter_snapshot",
@@ -57,8 +63,9 @@ def gate(tool: dict, request: dict, runtime: dict, *, qualification: bool) -> No
         raise RuntimeError("Immutable runtime image identity required")
     if request["image_digest"] != runtime["image_digest"] or request["model_versions"] != runtime.get("model_hashes"):
         raise RuntimeError("Request runtime identity does not match installed manifest")
-    if request["parameter_snapshot"] != {"prediction_mode": "vt_pred", "threshold": 0.1512, "smooth": False}:
-        raise ValueError("Only the audited unsmoothed vt_pred >=0.1512 parameter set is implemented")
+    # Re-validate at this trust boundary: only declared, in-range choices are accepted.
+    if parameters_for(tool, request["parameter_snapshot"]) != request["parameter_snapshot"]:
+        raise ValueError("Parameter snapshot differs from the registry-validated configuration")
     if not runtime.get("files") or not runtime.get("model_hashes"):
         raise RuntimeError("Runtime source and model checksum lock required")
     required_models = {"/models/esm2_t33_650M_UR50D.pt", "/models/esm2_t33_650M_UR50D-contact-regression.pt"}
@@ -93,22 +100,25 @@ def execute(request: dict, targets: list[Target], output: Path, *, registry: Pat
             raise ValueError("Unknown method ID")
         runtime = json.loads(runtime_path.read_text(encoding="utf-8")) if runtime_path.exists() else {}
         gate(tool, request, runtime, qualification=qualification)
-        if output.parent.resolve() != Path("/attempt"):
-            raise ValueError("Predictor execution requires the isolated /attempt mount")
+        if output.parent.resolve() != attempt_root().resolve():
+            raise ValueError("Predictor execution requires the isolated attempt directory")
         if any(target.coordinate_basis != "fasta" for target in targets):
             raise ValueError("BepiPred-3 adapter currently accepts normalized FASTA targets only")
         aliases = {f"target_{index}": target.target_id for index, target in enumerate(targets)}
         (output.parent / "input.fasta").write_text("".join(
             f">target_{index}\n{target.sequence}\n" for index, target in enumerate(targets)), encoding="ascii")
+        atomic_json(output.parent / "parameters.json", request["parameter_snapshot"])
         atomic_json(output.parent / "coordinate-map.json", {"targets": request["targets"], "aliases": aliases})
         execution = supervise([sys.executable, "/app/workers/bepipred3/invoke.py"], output.parent,
                               timeout=timeout, cancellation=cancellation,
-                              env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1", TORCH_HOME="/models/cache"))
+                              env=dict(os.environ, PYTHONDONTWRITEBYTECODE="1", TORCH_HOME="/models/cache",
+                                       PRED_EPI_ATTEMPT_ROOT=str(attempt_root())))
         result["status"] = execution.status
         if execution.status != "succeeded":
             result["failure_reason"] = f"Predictor {execution.status}; exit {execution.returncode}; see stderr.log"
         else:
-            result["target_results"] = normalize(output.parent / "raw/raw_output.csv", targets, aliases, "raw/raw_output.csv")
+            result["target_results"] = normalize(output.parent / "raw/raw_output.csv", targets, aliases, "raw/raw_output.csv",
+                                                threshold=request["parameter_snapshot"]["threshold"])
     except (OSError, ValueError, RuntimeError) as error:
         result["status"] = "failed"
         result["target_results"] = []
@@ -130,7 +140,7 @@ def main() -> int:
     args = parser.parse_args()
     if args.output.name != "result.json" or not args.output.parent.is_dir():
         parser.error("output must be result.json inside a pre-created isolated attempt directory")
-    if args.output.parent.is_symlink() or any(args.output.parent.iterdir()):
+    if args.output.parent.is_symlink() or any(item.name != "tmp" for item in args.output.parent.iterdir()):
         parser.error("attempt directory must be empty and not a symlink")
     request, targets = load_request(args.request)
     with (args.output.parent / ".claim").open("x") as claim:

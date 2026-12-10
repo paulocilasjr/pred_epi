@@ -14,22 +14,25 @@ from pathlib import Path
 import signal
 import stat
 import subprocess
+import sys
 import time
 from typing import Callable
 
 from ..config import Settings
 from ..db.session import session_factory
 from ..schemas import ToolResult
+from . import sandbox
 from .artifacts import inside, write_private
 from .dispatcher import celery_app as make_celery_app
-from .service import fail_attempt, finish_attempt, heartbeat, start_attempt
+from .service import fail_attempt, finish_attempt, heartbeat, mark_process_stopped, start_attempt
 
 logger = logging.getLogger(__name__)
 RUNTIME_BLOCKER = (
-    "Native inference disabled: no verified per-attempt filesystem, network and "
-    "process-tree sandbox connects the trusted control plane to the predictor. "
-    "A shared read-write jobs mount or Docker socket is not permitted."
+    "Native inference disabled: this method is not enabled and ready in the registry. "
+    "Enabling requires verified smoke evidence; a shared read-write jobs mount or "
+    "Docker socket is never a substitute for the per-attempt sandbox."
 )
+OUTPUT_CHECK_SECONDS = 1.0
 MAX_RESULT_BYTES = 32 * 1024 * 1024
 
 
@@ -54,18 +57,43 @@ def runner_request(manifest: dict) -> dict:
     }
 
 
-def fixed_runner_arguments(manifest: dict) -> tuple[str, ...]:
-    """Fixed command inside a future isolated runtime, not a host launch command."""
+def fixed_runner_arguments(manifest: dict, request: str = "/input/request.json",
+                          output: str = "/attempt/result.json") -> tuple[str, ...]:
+    """Fixed command for the sandboxed runtime; job data never contributes an argument."""
     if manifest["method_id"] != "bepipred3":
         raise RuntimeUnavailable("No verified local launcher for assigned method")
-    return ("/usr/local/bin/python", "/app/workers/runner.py", "--request",
-            "/input/request.json", "--output", "/attempt/result.json",
+    return (sys.executable if request != "/input/request.json" else "/usr/local/bin/python",
+            "/app/workers/runner.py", "--request", request, "--output", output,
             "--timeout", str(manifest["timeout_seconds"]))
 
 
+def directory_bytes(root: Path) -> int:
+    total = 0
+    for current, _, names in os.walk(root, followlinks=False):
+        for name in names:
+            try:
+                total += os.lstat(os.path.join(current, name)).st_size
+            except OSError:
+                pass
+    return total
+
+
+def sandboxed_launcher(manifest: dict, request: Path, output: Path) -> TrustedLaunch:
+    """Production launcher: only enabled+ready tools, only inside the confinement layers."""
+    tool = manifest["tool"]
+    if tool.get("enabled") is not True or tool.get("status") != "ready":
+        raise RuntimeUnavailable(RUNTIME_BLOCKER)
+    usable, reason = sandbox.available()
+    if not usable:
+        raise RuntimeUnavailable(f"Native inference disabled: per-attempt sandbox unavailable on this host ({reason})")
+    runner = fixed_runner_arguments(manifest, str(request.resolve()), str((output / "result.json").resolve()))
+    return TrustedLaunch(argv=(sys.executable, "-m", "app.jobs.sandbox_exec",
+                               "--attempt-root", str(output.resolve()), "--request", str(request.resolve()),
+                               "--max-file-bytes", str(manifest.get("max_output_bytes", 0)), "--", *runner))
+
+
 def disabled_native_launcher(manifest: dict, request: Path, output: Path) -> TrustedLaunch:
-    # No environment switch may bypass this gate. The runner creates nested
-    # sessions, so killpg of an unsandboxed runner cannot contain its predictor.
+    # Retained for tests that must prove nothing launches: no environment switch enables it.
     raise RuntimeUnavailable(RUNTIME_BLOCKER)
 
 
@@ -103,8 +131,31 @@ def read_result(output: Path, settings: Settings) -> str:
 
 
 def execute_attempt(attempt_id: str, lease_token: str, *, settings: Settings,
-                    sessions, launcher: Callable = disabled_native_launcher,
+                    sessions, launcher: Callable = sandboxed_launcher,
                     poll_seconds: float = 0.05) -> str:
+    """Run one attempt, then record stop proof only when no descendant process remains."""
+    subreaper = False
+    preexisting: frozenset[int] = frozenset()
+    if sys.platform.startswith("linux"):
+        try:
+            sandbox.become_subreaper()
+            preexisting = frozenset(sandbox.descendants())
+            subreaper = True
+        except sandbox.SandboxUnavailable:
+            logger.warning("Cannot become subreaper; started attempts will be retained without stop proof")
+    status = _execute_attempt(attempt_id, lease_token, settings=settings, sessions=sessions,
+                              launcher=launcher, poll_seconds=poll_seconds)
+    if status != "ignored" and subreaper and sandbox.reap_descendants(exclude=preexisting):
+        try:
+            with sessions.begin() as session:
+                mark_process_stopped(session, attempt_id)
+        except Exception as exc:  # stop proof is best-effort; absence only retains data longer
+            logger.warning("Could not record process stop proof: %s", type(exc).__name__)
+    return status
+
+
+def _execute_attempt(attempt_id: str, lease_token: str, *, settings: Settings,
+                     sessions, launcher: Callable, poll_seconds: float) -> str:
     """Bridge transactional leases and a trusted local subprocess, fail closed."""
     with sessions.begin() as session:
         manifest = start_attempt(session, settings, attempt_id, lease_token)
@@ -135,7 +186,7 @@ def execute_attempt(attempt_id: str, lease_token: str, *, settings: Settings,
         output.mkdir(mode=0o700)
         request = directory / "worker-request.json"
         write_private(request, json.dumps(runner_request(manifest), allow_nan=False).encode())
-        launch = launcher(manifest, request, output)
+        launch = launcher({**manifest, "max_output_bytes": settings.max_stored_bytes}, request, output)
         if os.name != "posix":
             raise RuntimeUnavailable("Trusted process supervision requires Linux/POSIX; native inference remains disabled")
         if not isinstance(launch, TrustedLaunch) or not launch.argv:
@@ -148,6 +199,7 @@ def execute_attempt(attempt_id: str, lease_token: str, *, settings: Settings,
                        "TRANSFORMERS_OFFLINE": "1", "HF_HUB_DISABLE_TELEMETRY": "1"}
         started = time.monotonic()
         next_heartbeat = started + min(5.0, settings.lease_seconds / 3)
+        next_output_check = started + OUTPUT_CHECK_SECONDS
         with (directory / "bridge.stdout.log").open("xb") as stdout, (directory / "bridge.stderr.log").open("xb") as stderr:
             process = subprocess.Popen(launch.argv, cwd=output, env=environment,
                                        stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr,
@@ -160,6 +212,11 @@ def execute_attempt(attempt_id: str, lease_token: str, *, settings: Settings,
                 if now - started >= manifest["timeout_seconds"]:
                     terminate_process_group(process)
                     return fail("Task deadline exceeded", timed_out=True)
+                if now >= next_output_check:
+                    next_output_check = now + OUTPUT_CHECK_SECONDS
+                    if directory_bytes(output) > settings.max_stored_bytes:
+                        terminate_process_group(process)
+                        return fail("Predictor output exceeded the configured storage quota")
                 if now >= next_heartbeat:
                     if not live():
                         return "abandoned"

@@ -130,6 +130,9 @@ class Candidate(Contract):
     source: Literal["native_interval", "native_cluster", "derived_positive_run"]
     raw_prediction_ref: Identifier
     native_score: FiniteScore | None = None
+    # Inclusive native cutoff. Lets a native interval contain residues whose strict
+    # per-residue call is negative only when their score sits exactly on this boundary.
+    native_boundary_score: FiniteScore | None = None
 
     @model_validator(mode="after")
     def validate_positions(self) -> Candidate:
@@ -272,7 +275,13 @@ def validate_tool_result(result: ToolResult, targets: tuple[Target, ...] | list[
                 raise ValueError("linear candidate crosses unresolved segment boundary")
             for position in candidate.canonical_residue_ids:
                 call = calls.get(position)
-                if call is not None and (not call.evaluated or call.positive is False):
+                # Native intervals are authoritative evidence, but a negative strict call inside one is
+                # accepted only exactly on the declared inclusive boundary (e.g. EpiDope's >=0.818 region
+                # versus its >0.818 residue mask). Derived candidates need explicit positive calls.
+                boundary_ok = (candidate.source in {"native_interval", "native_cluster"}
+                               and candidate.native_boundary_score is not None
+                               and call is not None and call.raw_score == candidate.native_boundary_score)
+                if call is not None and (not call.evaluated or (call.positive is False and not boundary_ok)):
                     raise ValueError("candidate contradicts residue call or evaluation mask")
                 if candidate.source == "derived_positive_run" and (call is None or call.positive is not True):
                     raise ValueError("derived candidate requires explicit positive calls")

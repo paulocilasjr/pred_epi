@@ -1,5 +1,5 @@
 PYTHON ?= python
-.PHONY: doctor configure bootstrap build up smoke test status down
+.PHONY: doctor configure bootstrap build up smoke test status down sandbox-check backup
 doctor:
 	$(PYTHON) scripts/doctor.py
 configure:
@@ -18,3 +18,7 @@ status:
 	$(PYTHON) scripts/status.py
 down:
 	$(PYTHON) scripts/deploy.py down
+sandbox-check:
+	docker compose -f compose.yaml -f compose.predictors.yaml run --rm worker-bepipred3 python -m app.jobs.sandbox selftest
+backup:
+	$(PYTHON) scripts/backup.py backup $(DIR)

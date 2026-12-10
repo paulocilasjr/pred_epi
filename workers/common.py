@@ -93,6 +93,8 @@ def supervise(command: list[str], output: Path, *, timeout: float,
 def artifacts(root: Path) -> list[dict]:
     result = []
     for path in sorted(root.rglob("*")):
+        if path.relative_to(root).parts[0] == "tmp":
+            continue  # sandbox scratch space is untrusted and never published as evidence
         if path.is_symlink():
             raise ValueError("Symlink output is forbidden")
         if path.is_file() and path.name not in {"result.json", "result.json.partial", ".claim"}:

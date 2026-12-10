@@ -1,0 +1,42 @@
+# Predictor worker services. Layer on the base file:  docker compose -f compose.yaml -f compose.predictors.yaml ...
+# scripts/deploy.py adds this overlay automatically and starts ONLY workers for registry-enabled tools.
+# One worker service per tool, named worker-<method_id>, one task at a time per service (heavy inference).
+# The tool child is confined per attempt by Landlock+seccomp (backend/app/jobs/sandbox.py); verify on this
+# host with:  docker compose -f compose.yaml -f compose.predictors.yaml run --rm worker-bepipred3 \
+#               python -m app.jobs.sandbox selftest
+services:
+  worker-bepipred3:
+    profiles: [predictors]
+    image: pred-epi-worker-bepipred3:local
+    build:
+      context: .
+      dockerfile: workers/bepipred3/Dockerfile.service
+      args:
+        BP3_IMAGE: "${PRED_EPI_BEPIPRED3_IMAGE:-unset-PRED_EPI_BEPIPRED3_IMAGE}"
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 256
+    restart: unless-stopped
+    networks: [private]
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=256m,mode=1777"]
+    environment:
+      PRED_EPI_DATABASE_URL: "postgresql+psycopg://pred_epi:${POSTGRES_PASSWORD:?Run python scripts/configure.py first}@postgres:5432/pred_epi"
+      PRED_EPI_REDIS_URL: redis://redis:6379/0
+      PRED_EPI_DATA_DIR: /data/pred-epi
+      PRED_EPI_REGISTRY_PATH: /app/registry/tools.yaml
+      PRED_EPI_TOKENS: "${PRED_EPI_TOKENS:?Run python scripts/configure.py first}"
+    volumes:
+      - jobs:/data/pred-epi
+      - ./registry:/app/registry:ro
+      - "${PRED_EPI_MODELS_DIR:-./vendor/models}/bepipred3:/models:ro"
+    cpus: "${PRED_EPI_BEPIPRED3_CPUS:-2}"
+    mem_limit: "${PRED_EPI_BEPIPRED3_MEMORY:-12g}"
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: [CMD-SHELL, "celery -A app.jobs.worker inspect ping -t 5 -d bepipred3@$$HOSTNAME"]
+      interval: 20s
+      timeout: 10s
+      retries: 6

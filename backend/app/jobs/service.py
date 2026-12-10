@@ -134,6 +134,13 @@ def start_attempt(session: Session, settings: Settings, attempt_id: str, lease_t
     return {**manifest, "attempt_dir": str(directory)}
 
 
+def mark_process_stopped(session: Session, attempt_id: str) -> None:
+    """Record that no process of this attempt remains. Call only after verified reaping."""
+    attempt = session.scalar(select(Attempt).where(Attempt.id == attempt_id).with_for_update())
+    if attempt is not None and attempt.process_stopped_at is None:
+        attempt.process_stopped_at = utcnow()
+
+
 def heartbeat(session: Session, settings: Settings, attempt_id: str, lease_token: str) -> bool:
     attempt, task, job = locked_context(session, attempt_id, lease_token)
     if attempt.status != "running" or task.status != "running" or job.cancel_requested:

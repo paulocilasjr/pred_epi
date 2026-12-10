@@ -8,14 +8,13 @@ flags alone. `verification.md` records the final independently executed checks.
 
 ## Blocking implementation work
 
-1. **Production predictor isolation and service integration.** The Celery task
-   bridge is implemented and tested against PostgreSQL/Redis with synthetic
-   subprocesses. Its native launcher deliberately fails closed: per-attempt
-   filesystem, network and complete process-tree confinement is not implemented
-   and verified. There is no production predictor service in base Compose.
-   Namespace creation was denied under current container hardening; Landlock ABI
-   7 is available but no policy/combined isolation implementation is qualified.
-   Do not add a Docker socket or relax confinement as a shortcut.
+1. **Production predictor isolation and service integration.** Implemented 2026-12-10 but
+   **unverified on a Linux host**: `backend/app/jobs/sandbox.py` (Landlock filesystem and TCP
+   confinement, seccomp, no_new_privs), `sandbox_exec`, a sandboxed launcher, subreaper-based
+   process-stop proof (`attempts.process_stopped_at`), an output-size watchdog and a BepiPred 3
+   worker service (`compose.predictors.yaml`). Run `python -m app.jobs.sandbox selftest` on the
+   server; until it passes, treat this gate as open. Do not add a Docker socket or relax
+   confinement. See `issues_to_fix.md` section A.
 2. **Real successful inference.** BepiPred3's actual network-disabled fixture run
    failed during checkpoint storage allocation. DiscoTope3 and EpiDope have
    source-based adapters and synthetic parser tests, not successful inference.

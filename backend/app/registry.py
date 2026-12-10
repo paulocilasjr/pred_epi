@@ -19,7 +19,7 @@ def load_registry(path: str | Path | None = None) -> dict:
             raise ValueError("Duplicate registry method")
         ids.add(tool["id"])
         if tool.get("enabled"):
-            if tool.get("status") != "ready" or not tool.get("last_smoke_test") or not tool.get("threshold_rule"):
+            if tool.get("status") != "ready" or not tool.get("last_smoke_test") or not has_decision_policy(tool):
                 raise ValueError("Enabled method lacks verified readiness evidence")
             if tool.get("license_status") not in {"approved", "verified"}:
                 raise ValueError("Enabled method has unresolved licensing")
@@ -28,7 +28,16 @@ def load_registry(path: str | Path | None = None) -> dict:
     return registry
 
 
+def has_decision_policy(tool: dict) -> bool:
+    """A verified source rule, or an explicit user-selected policy with declared parameters."""
+    if tool.get("threshold_rule"):
+        return True
+    return tool.get("threshold_policy") == "user_selected" and bool(tool.get("parameter_definitions"))
+
+
 def parameters_for(tool: dict, supplied: dict) -> dict:
+    """Merge user choices over registry defaults. Decisions the science leaves open are
+    declared as parameters (optionally ``required``) so each experiment states them."""
     defaults = tool.get("default_parameters", {})
     definitions = tool.get("parameter_definitions", {})
     if set(supplied) - set(definitions):
@@ -44,5 +53,9 @@ def parameters_for(tool: dict, supplied: dict) -> dict:
         if "minimum" in definition and value < definition["minimum"] or "maximum" in definition and value > definition["maximum"]:
             raise ValueError(f"Parameter {name} is out of range")
         values[name] = value
+    missing = sorted(name for name, definition in definitions.items()
+                     if definition.get("required") and values.get(name) is None)
+    if missing:
+        raise ValueError(f"{tool['id']} requires you to choose: {', '.join(missing)}")
     canonical_hash(values)
     return values

@@ -1,0 +1,19 @@
+# Predictor worker service: control plane (Celery consumer) + the BepiPred-3 runtime in ONE image,
+# because the per-attempt sandbox (Landlock + seccomp) confines a child process, not a sibling container.
+# Build the predictor image first (workers/bepipred3/Dockerfile) and pass its immutable id as BP3_IMAGE.
+ARG BP3_IMAGE
+FROM ${BP3_IMAGE}
+USER root
+COPY backend/requirements.lock /tmp/backend-requirements.lock
+# Hash-locked control-plane dependencies; pip check fails the build on any conflict with the predictor pins.
+RUN python -m pip install --no-cache-dir -r /tmp/backend-requirements.lock \
+    && python -m pip check \
+    && rm /tmp/backend-requirements.lock
+COPY backend /app/backend
+COPY registry/tools.yaml /app/registry/tools.yaml
+ENV PYTHONPATH=/app/backend:/app PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    PRED_EPI_REGISTRY_PATH=/app/registry/tools.yaml HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+RUN python -c "import app.jobs.worker, app.jobs.sandbox_exec"
+USER 10001:10001
+ENTRYPOINT []
+CMD ["celery", "-A", "app.jobs.worker", "worker", "--queues", "bepipred3", "--concurrency", "1", "--prefetch-multiplier", "1", "--hostname", "bepipred3@%h", "--loglevel", "INFO"]

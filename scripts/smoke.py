@@ -101,7 +101,7 @@ def main() -> int:
     atomic_json(output / "execution-runs.json", {"runs": runs})
     files = {path.relative_to(output).as_posix(): sha256(path) for path in output.rglob("*") if path.is_file()}
     manifest = {"method_id": request["method_id"], "device": "cpu", "tested_at": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "license_reference": tool["license_reference"], "threshold_reference": tool["threshold_rule"]["provenance"],
+        "license_reference": tool["license_reference"], "threshold_reference": (tool.get("threshold_rule") or {}).get("provenance", "user_selected_parameters"),
         "network_mode": "none", "exit_code": 0, "schema_validated": True, "coordinates_validated": True,
         "repeat_identity_verified": True, "revision": tool["revision"], "image_digest": args.image,
         "model_hashes": request["model_versions"], "config_sha256": sha256(request_path),

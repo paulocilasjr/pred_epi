@@ -148,6 +148,6 @@
       "image_digest": null
     }
   },
-  "registry_canonical_json_sha256": "c19ac16dc8859bb997dade58588003b32de34bd0a00cd3303e04b47c3d1c8b6b",
+  "registry_canonical_json_sha256": "a143291d0a60dded1ea98809e56fbb3a69014e5a2f7fcbab4f6af9ed601c8129",
   "registry_hash_encoding": "UTF-8 json.dumps(sort_keys=True, separators=(',', ':'), ensure_ascii=True); no trailing newline"
 }

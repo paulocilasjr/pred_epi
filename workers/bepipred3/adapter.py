@@ -10,7 +10,11 @@ THRESHOLD = 0.1512
 HEADER = ["Accession", "Residue", "BepiPred-3.0 score", "BepiPred-3.0 linear epitope score"]
 
 
-def normalize(path: Path, targets: list, aliases: dict[str, str], raw_ref: str) -> list[dict]:
+def normalize(path: Path, targets: list, aliases: dict[str, str], raw_ref: str,
+              threshold: float = THRESHOLD) -> list[dict]:
+    if not isinstance(threshold, (int, float)) or isinstance(threshold, bool) or not 0 <= threshold <= 1:
+        raise ValueError("BepiPred-3 threshold must be a probability in [0, 1]")
+    config_id = f"bepipred3-vt-ge-{threshold:g}"
     target_map = {target.target_id: target for target in targets}
     rows = {identifier: [] for identifier in target_map}
     with path.open(newline="", encoding="utf-8") as stream:
@@ -33,9 +37,9 @@ def normalize(path: Path, targets: list, aliases: dict[str, str], raw_ref: str) 
                 raise ValueError("Nonfinite or out-of-range BepiPred-3 probability")
             rows[identifier].append({"method_id": "bepipred3", "method_version": REVISION,
                 "target_id": identifier, "canonical_pos": position, "raw_score": score,
-                "positive": score >= THRESHOLD, "evaluated": True,
+                "positive": score >= threshold, "evaluated": True,
                 "score_type": "ensemble_mean_unsmoothed_probability",
-                "threshold_config_id": "bepipred3-vt-ge-0.1512"})
+                "threshold_config_id": config_id})
     results = []
     for identifier, target in target_map.items():
         calls = rows[identifier]

@@ -1,9 +1,15 @@
 """Fixed local-only upstream API bridge. Run exclusively inside the predictor image."""
+import json
+import os
 from pathlib import Path
 import sys
 
 
 def main() -> None:
+    attempt = Path(os.environ.get("PRED_EPI_ATTEMPT_ROOT", "/attempt"))
+    threshold = float(json.loads((attempt / "parameters.json").read_text(encoding="utf-8"))["threshold"])
+    if not 0 <= threshold <= 1:
+        raise ValueError("threshold must be a probability")
     source = Path("/opt/predictor")
     weights = Path("/models/esm2_t33_650M_UR50D.pt")
     regression = weights.with_name("esm2_t33_650M_UR50D-contact-regression.pt")
@@ -16,12 +22,12 @@ def main() -> None:
     # permit this inert metadata type, never arbitrary checkpoint globals.
     torch.serialization.add_safe_globals([argparse.Namespace])
     from bp3 import bepipred3
-    antigens = bepipred3.Antigens(Path("/attempt/input.fasta"), Path("/attempt/encodings"),
+    antigens = bepipred3.Antigens(attempt / "input.fasta", attempt / "encodings",
                                 add_seq_len=False, run_esm_model_local=str(weights))
     prediction = bepipred3.BP3EnsemblePredict(antigens, rolling_window_size=9, top_pred_pct=0.2)
     prediction.run_bp3_ensemble()
-    prediction.create_csvfile(Path("/attempt/raw"))
-    prediction.bp3_pred_variable_threshold(Path("/attempt/raw"), var_threshold=0.1512)
+    prediction.create_csvfile(attempt / "raw")
+    prediction.bp3_pred_variable_threshold(attempt / "raw", var_threshold=threshold)
 
 
 if __name__ == "__main__":
